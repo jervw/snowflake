@@ -786,7 +786,6 @@
         "noctalia": "noctalia",
         "quadlet-nix": "quadlet-nix",
         "snowfall-lib": "snowfall-lib",
-        "tether": "tether",
         "treefmt-nix": "treefmt-nix_3",
         "umbriel": "umbriel"
       }
@@ -850,26 +849,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "tether": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795485888,
-        "narHash": "sha256-7StAGlx6CLtYrs+4FU5+9R+HUEPnT9/Z2YZRcgpHBcs=",
-        "owner": "zackb",
-        "repo": "tether",
-        "rev": "b93a34b7d73d265613996892f1fc0898827707ac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zackb",
-        "repo": "tether",
         "type": "github"
       }
     },

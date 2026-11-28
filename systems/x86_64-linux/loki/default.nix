@@ -14,8 +14,6 @@ in {
   age.identityPaths = ["/persist/etc/ssh/ssh_host_ed25519_key"];
 
   nietos = {
-    programs.apps.tether.enable = true;
-
     hardware = {
       airpods = enabled;
       cpu.amd = enabled;

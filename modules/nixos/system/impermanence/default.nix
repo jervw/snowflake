@@ -60,7 +60,6 @@ in {
             "noctalia"
             "nushell"
             "millennium"
-            "tether"
             "obs-studio"
             "Proton Mail"
             "qt6ct"
