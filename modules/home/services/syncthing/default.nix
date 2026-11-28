@@ -58,6 +58,11 @@ in {
       };
     };
 
+    systemd.user.services.syncthing-init.Unit = {
+      After = ["agenix.service"];
+      Wants = ["agenix.service"];
+    };
+
     age.secrets.syncthing = {
       file = "${inputs.self}/secrets/syncthing.age";
       path = "${config.home.homeDirectory}/.local/state/agenix/syncthing";
