@@ -32,6 +32,7 @@ in {
       startAgent = !cfg.gpgAgent;
       extraConfig = ''
         AddKeysToAgent yes
+        ConnectTimeout 5
       '';
     };
 
