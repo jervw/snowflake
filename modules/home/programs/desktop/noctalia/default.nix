@@ -96,16 +96,13 @@ in {
     wayland.windowManager.niri.extraConfig = lib.mkBefore ''
       include "noctalia.kdl" optional=true
     '';
-    # config.toml is a read-only store symlink, so Noctalia cannot add this include itself
-    programs.umbriel.settings.include.optional.files = ["${config.xdg.configHome}/umbriel/noctalia.toml"];
     programs = {
       helix.settings.theme = mkForce "noctalia";
-      # foot.ini is a read-only symlink, so include the theme here instead of
-      # letting the template's apply hook patch it in.
       foot.settings.main.include = "${config.xdg.configHome}/foot/themes/noctalia";
       zathura.extraConfig = "include noctaliarc";
       bat.config.theme = "noctalia";
       zellij.settings.theme = "noctalia";
+      umbriel.settings.include.optional.files = ["${config.xdg.configHome}/umbriel/noctalia.toml"];
     };
   };
 }
