@@ -10,6 +10,9 @@ in {
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Secrets are decrypted in the initrd, before /etc/ssh is bind-mounted.
+  age.identityPaths = ["/persist/etc/ssh/ssh_host_ed25519_key"];
+
   nietos = {
     programs.apps.tether.enable = true;
 
