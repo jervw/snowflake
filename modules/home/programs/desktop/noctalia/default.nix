@@ -75,7 +75,7 @@ in {
 
           templates = {
             builtin_ids = ["btop" "foot" "gtk3" "gtk4" "helix" "luciole" "niri" "qt" "umbriel"];
-            community_ids = ["zathura" "zed" "discord" "papirus-icons" "pywalfox" "yazi" "zellij"];
+            community_ids = ["zathura" "discord" "papirus-icons" "pywalfox" "yazi" "zellij"];
           };
         };
 
