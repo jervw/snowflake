@@ -75,7 +75,7 @@ in {
 
           templates = {
             builtin_ids = ["btop" "foot" "gtk3" "gtk4" "helix" "luciole" "niri" "qt" "umbriel"];
-            community_ids = ["zathura" "discord" "papirus-icons" "pywalfox" "yazi" "zellij"];
+            community_ids = ["bat" "zathura" "discord" "papirus-icons" "pywalfox" "yazi" "zellij"];
           };
         };
 
@@ -104,6 +104,7 @@ in {
       # letting the template's apply hook patch it in.
       foot.settings.main.include = "${config.xdg.configHome}/foot/themes/noctalia";
       zathura.extraConfig = "include noctaliarc";
+      bat.config.theme = "noctalia";
       zellij.settings.theme = "noctalia";
     };
   };
