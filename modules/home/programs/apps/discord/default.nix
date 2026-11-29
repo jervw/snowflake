@@ -25,6 +25,7 @@ in {
         altKrispSwitch = enabled;
         alwaysTrust = enabled;
         betterAudioPlayer = enabled;
+        betterYouTubeEmbeds = enabled;
         biggerStreamPreview = enabled;
         callTimer = enabled;
         clearUrls = enabled;
@@ -36,7 +37,6 @@ in {
         fakeNitro = enabled;
         fixCodeblockGap = enabled;
         fixSpotifyEmbeds = enabled;
-        fixYoutubeEmbeds = enabled;
         fullVcpfp = enabled;
         mentionAvatars = enabled;
         messageLogger = enabled;
@@ -55,7 +55,6 @@ in {
         volumeBooster = enabled;
         whoReacted = enabled;
         whosWatching = enabled;
-        youtubeAdblock = enabled;
         zipPreview = enabled;
       };
     };
