@@ -92,6 +92,7 @@ in {
             "umu"
             "voxtype"
             "ZapZap"
+            "zellij"
           ]
           ++ mkDirs ".local/state/" ["syncthing" "wireplumber" "noctalia"]
           ++ [
