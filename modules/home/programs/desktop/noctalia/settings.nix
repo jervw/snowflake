@@ -15,14 +15,6 @@ in {
         enable_sounds = false;
       };
 
-      bar.default = {
-        margin_edge = 5;
-        margin_ends = 14;
-        thickness = 36;
-        concave_edge_corners = false;
-        background_opacity = 0.84;
-      };
-
       backdrop.enabled = true;
 
       control_center = {
