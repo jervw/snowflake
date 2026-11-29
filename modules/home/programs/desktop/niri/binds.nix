@@ -35,7 +35,8 @@ in
     wayland.windowManager.niri.settings.binds =
       {
         # Programs
-        "Mod+Return" = {spawn = ["foot"];};
+        "Mod+Return" = {spawn = [(lib.getExe pkgs.${namespace}.zellij-main)];};
+        "Mod+Shift+Return" = {spawn = ["zellij" "terminal"];};
         "Mod+D" = {spawn = noctaliaIpc ["panel-toggle" "launcher"];};
         "Mod+B" = {spawn = ["uwsm" "app" "--" "librewolf"];};
         "Mod+N" = {spawn = ["foot" "yazi"];};
