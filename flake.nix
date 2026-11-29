@@ -1,19 +1,12 @@
 {
   inputs = {
-    mitos = {
-      url = "github:mitos-editor/mitos/v0.2.1";
-      flake = false;
-    };
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
     inshellah.url = "github:manic-systems/inshellah";
     nix-gaming.url = "github:fufexan/nix-gaming";
     noctalia.url = "github:noctalia-dev/noctalia-shell";
-    # Tracks the branch CI has pushed to noctalia.cachix.org; no follows to keep cache hits.
     luciole.url = "github:noctalia-dev/luciole/cachix";
-
-    # No nixpkgs follows: keeps the derivation identical to the one CI pushes to the cache.
     celler.url = "github:celler-cache/celler/v1.0.0-rc.1";
 
     agenix = {
@@ -54,6 +47,11 @@
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mitos = {
+      url = "github:mitos-editor/mitos/v0.2.1";
+      flake = false;
     };
   };
 
