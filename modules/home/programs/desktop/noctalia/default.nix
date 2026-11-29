@@ -1,10 +1,11 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }: let
-  inherit (lib) mkIf mkForce;
+  inherit (lib) getExe mkIf mkForce;
 
   cfg = config.${namespace}.programs.desktop.noctalia;
 in {
@@ -79,7 +80,15 @@ in {
             user.mitos = mkIf config.programs.mitos.enable {
               input_path = "${./templates/mitos/mitos.toml}";
               output_path = "${config.xdg.configHome}/mitos/themes/noctalia.toml";
-              post_hook = "bash ${./templates/mitos/apply.sh}";
+              post_hook = getExe (pkgs.writeShellApplication {
+                name = "mitos-reload";
+                runtimeInputs = [pkgs.procps];
+                # Match names exactly: SIGUSR1 kills processes that do not handle it.
+                # .ms-wrapped is the binary name under Nix's wrapProgram.
+                text = ''
+                  pkill -USR1 -x 'ms|\.ms-wrapped' || true
+                '';
+              });
             };
           };
         };
