@@ -1,0 +1,225 @@
+# Noctalia theme for Mitos
+
+# Syntax
+"attribute" = "tertiary"
+
+"type" = "secondary"
+"type.builtin" = { fg = "secondary", modifiers = ["italic"] }
+"type.parameter" = "secondary"
+"type.enum.variant" = "tertiary"
+
+"constructor" = "tertiary"
+
+"constant" = "yellow"
+"constant.builtin" = { fg = "yellow", modifiers = ["bold"] }
+"constant.character" = "green"
+"constant.character.escape" = "magenta"
+"constant.numeric" = "yellow"
+
+"string" = "green"
+"string.regexp" = "cyan"
+"string.special" = "cyan"
+"string.special.path" = { fg = "cyan", underline = { style = "line" } }
+"string.special.url" = { fg = "blue", underline = { style = "line" } }
+"string.special.symbol" = "magenta"
+
+"comment" = { fg = "outline", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "onSurfaceVariant", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "onSurfaceVariant", modifiers = ["italic"] }
+"comment.unused" = { fg = "outlineVariant", modifiers = ["italic"] }
+
+"variable" = "onSurface"
+"variable.mutable" = { fg = "onSurface", underline = { style = "line" } }
+"variable.builtin" = { fg = "red", modifiers = ["italic"] }
+"variable.builtin.mutable" = { fg = "red", modifiers = ["italic"], underline = { style = "line" } }
+"variable.parameter" = { fg = "onSurface", modifiers = ["italic"] }
+"variable.parameter.mutable" = { fg = "onSurface", modifiers = ["italic"], underline = { style = "line" } }
+"variable.other.member" = "secondary"
+"variable.other.member.private" = { fg = "secondary", modifiers = ["italic"] }
+
+"label" = "primary"
+
+"punctuation" = "onSurfaceVariant"
+"punctuation.special" = "primary"
+
+"keyword" = "primary"
+"keyword.control" = { fg = "primary", modifiers = ["bold"] }
+"keyword.control.return" = { fg = "magenta", modifiers = ["bold"] }
+"keyword.control.exception" = { fg = "red", modifiers = ["bold"] }
+"keyword.operator" = "primary"
+"keyword.directive" = "magenta"
+"keyword.storage.modifier" = { fg = "primary", modifiers = ["italic"] }
+
+"operator" = "onSurfaceVariant"
+
+"function" = "blue"
+"function.builtin" = { fg = "blue", modifiers = ["italic"] }
+"function.method.private" = { fg = "blue", modifiers = ["italic"] }
+"function.macro" = "magenta"
+"function.special" = "magenta"
+
+"tag" = "primary"
+"tag.builtin" = { fg = "primary", modifiers = ["bold"] }
+
+"namespace" = "tertiary"
+
+"special" = "magenta"
+
+"markup.heading" = { fg = "primary", modifiers = ["bold"] }
+"markup.heading.marker" = "outline"
+"markup.heading.1" = { fg = "primary", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "secondary", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "tertiary", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.5" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.6" = { fg = "magenta", modifiers = ["bold"] }
+"markup.list" = "primary"
+"markup.list.checked" = "green"
+"markup.list.unchecked" = "outline"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "blue", underline = { style = "line" } }
+"markup.link.label" = "secondary"
+"markup.link.text" = "secondary"
+"markup.quote" = { fg = "onSurfaceVariant", modifiers = ["italic"] }
+"markup.raw" = "green"
+
+"diff.plus" = "green"
+"diff.plus.word" = { fg = "background", bg = "green" }
+"diff.minus" = "red"
+"diff.minus.word" = { fg = "background", bg = "red" }
+"diff.delta" = "blue"
+"diff.delta.moved" = "cyan"
+"diff.delta.conflict" = "magenta"
+
+"embedded" = "tertiary"
+
+rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
+
+# Interface
+"ui.background" = { bg = "background" }
+"ui.background.separator" = "outlineVariant"
+
+"ui.cursor" = { fg = "background", bg = "outline" }
+"ui.cursor.match" = { fg = "primary", modifiers = ["bold"], underline = { style = "line" } }
+"ui.cursor.primary" = { fg = "onPrimary", bg = "primary" }
+"ui.cursor.primary.insert" = { fg = "onTertiary", bg = "tertiary" }
+"ui.cursor.primary.select" = { fg = "onSecondary", bg = "secondary" }
+
+"ui.debug.breakpoint" = "red"
+"ui.debug.active" = "yellow"
+
+"ui.gutter" = { bg = "background" }
+"ui.gutter.selected" = { bg = "surfaceContainerLow" }
+"ui.linenr" = "outlineVariant"
+"ui.linenr.selected" = { fg = "onSurface", modifiers = ["bold"] }
+
+"ui.statusline" = { fg = "onSurface", bg = "surfaceContainer" }
+"ui.statusline.inactive" = { fg = "outline", bg = "surfaceContainerLow" }
+"ui.statusline.normal" = { fg = "onPrimary", bg = "primary", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "onTertiary", bg = "tertiary", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "onSecondary", bg = "secondary", modifiers = ["bold"] }
+"ui.statusline.separator" = "outlineVariant"
+
+"ui.bufferline" = { fg = "onSurfaceVariant", bg = "surfaceContainerLow" }
+"ui.bufferline.active" = { fg = "onSurface", bg = "surfaceContainerHigh", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "surfaceContainerLowest" }
+
+"ui.popup" = { fg = "onSurface", bg = "surfaceContainerLow" }
+"ui.popup.info" = { fg = "onSurface", bg = "surfaceContainerLow" }
+"ui.border" = "outlineVariant"
+"ui.picker.header" = { fg = "primary", modifiers = ["bold"] }
+"ui.picker.header.column" = "onSurfaceVariant"
+"ui.picker.header.column.active" = { fg = "primary", modifiers = ["bold"], underline = { style = "line" } }
+"ui.window" = "outlineVariant"
+"ui.help" = { fg = "onSurface", bg = "surfaceContainerLow" }
+
+"ui.text" = "onSurface"
+"ui.text.focus" = { fg = "onSurface", bg = "surfaceContainerHigh", modifiers = ["bold"] }
+"ui.text.inactive" = "outline"
+"ui.text.info" = "onSurfaceVariant"
+"ui.text.directory" = "primary"
+"ui.text.symlink" = { fg = "tertiary", modifiers = ["italic"] }
+
+"ui.virtual.ruler" = { bg = "surfaceContainerLow" }
+"ui.virtual.whitespace" = "outlineVariant"
+"ui.virtual.trailing_whitespace" = "red"
+"ui.virtual.indent-guide" = "outlineVariant"
+"ui.virtual.inlay-hint" = { fg = "outline", modifiers = ["italic"] }
+"ui.virtual.conflict.current" = { bg = "primaryContainer" }
+"ui.virtual.conflict.incoming" = { bg = "tertiaryContainer" }
+"ui.virtual.conflict.base" = { bg = "secondaryContainer" }
+"ui.virtual.fold" = { fg = "outline", bg = "surfaceContainerHigh" }
+"ui.virtual.wrap" = "outlineVariant"
+"ui.virtual.jump-label" = { fg = "onTertiaryContainer", bg = "tertiaryContainer", modifiers = ["bold"] }
+"ui.virtual.inline-completion" = { fg = "outline", modifiers = ["italic"] }
+"ui.virtual.code-lens" = { fg = "onSurfaceVariant", modifiers = ["italic"] }
+"ui.virtual.inline-blame" = { fg = "outline", modifiers = ["italic"] }
+"ui.virtual.debug-value" = { fg = "tertiary", bg = "surfaceContainer" }
+
+"ui.menu" = { fg = "onSurface", bg = "surfaceContainer" }
+"ui.menu.selected" = { fg = "onPrimaryContainer", bg = "primaryContainer", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "outline", bg = "surfaceContainer" }
+
+"ui.selection" = { bg = "surfaceContainerHigh" }
+"ui.selection.primary" = { bg = "surfaceVariant" }
+"ui.highlight" = { bg = "surfaceContainerHigh" }
+"ui.highlight.frameline" = { bg = "tertiaryContainer" }
+"ui.cursorline.primary" = { bg = "surfaceContainerLow" }
+"ui.cursorline.secondary" = { bg = "surfaceContainerLowest" }
+"ui.cursorcolumn.primary" = { bg = "surfaceContainerLow" }
+"ui.cursorcolumn.secondary" = { bg = "surfaceContainerLowest" }
+
+"warning" = "yellow"
+"warning.diagnostic.inline" = { fg = "yellow", modifiers = ["italic"] }
+"error" = "red"
+"error.diagnostic.inline" = { fg = "red", modifiers = ["italic"] }
+"info" = "blue"
+"info.diagnostic.inline" = { fg = "blue", modifiers = ["italic"] }
+"hint" = "cyan"
+"hint.diagnostic.inline" = { fg = "cyan", modifiers = ["italic"] }
+
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+"diagnostic.spelling" = { underline = { color = "cyan", style = "dotted" } }
+
+"tabstop" = { bg = "surfaceContainerHigh", modifiers = ["italic"] }
+
+[palette]
+primary = "{{colors.primary.default.hex}}"
+onPrimary = "{{colors.on_primary.default.hex}}"
+primaryContainer = "{{colors.primary_container.default.hex}}"
+onPrimaryContainer = "{{colors.on_primary_container.default.hex}}"
+
+secondary = "{{colors.secondary.default.hex}}"
+onSecondary = "{{colors.on_secondary.default.hex}}"
+secondaryContainer = "{{colors.secondary_container.default.hex}}"
+
+tertiary = "{{colors.tertiary.default.hex}}"
+onTertiary = "{{colors.on_tertiary.default.hex}}"
+tertiaryContainer = "{{colors.tertiary_container.default.hex}}"
+onTertiaryContainer = "{{colors.on_tertiary_container.default.hex}}"
+
+background = "{{colors.background.default.hex}}"
+onSurface = "{{colors.on_surface.default.hex}}"
+surfaceVariant = "{{colors.surface_variant.default.hex}}"
+onSurfaceVariant = "{{colors.on_surface_variant.default.hex}}"
+outline = "{{colors.outline.default.hex}}"
+outlineVariant = "{{colors.outline_variant.default.hex}}"
+
+surfaceContainerLowest = "{{colors.surface_container_lowest.default.hex}}"
+surfaceContainerLow = "{{colors.surface_container_low.default.hex}}"
+surfaceContainer = "{{colors.surface_container.default.hex}}"
+surfaceContainerHigh = "{{colors.surface_container_high.default.hex}}"
+
+red = "{{colors.error.default.hex}}"
+green = "{{colors.terminal_normal_green.default.hex}}"
+yellow = "{{colors.terminal_normal_yellow.default.hex}}"
+blue = "{{colors.terminal_normal_blue.default.hex}}"
+magenta = "{{colors.terminal_normal_magenta.default.hex}}"
+cyan = "{{colors.terminal_normal_cyan.default.hex}}"

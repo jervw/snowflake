@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   namespace,
   ...
 }: let
@@ -78,10 +77,9 @@ in {
             builtin_ids = ["btop" "foot" "gtk3" "gtk4" "luciole" "niri" "qt" "umbriel"];
             community_ids = ["bat" "zathura" "discord" "papirus-icons" "pywalfox" "yazi" "zellij"];
             user.mitos = mkIf config.programs.mitos.enable {
-              input_path = "${config.programs.noctalia.package}/share/noctalia/assets/templates/helix/helix.toml";
+              input_path = "${./templates/mitos/mitos.toml}";
               output_path = "${config.xdg.configHome}/mitos/themes/noctalia.toml";
-              # Exact match only: SIGUSR1 kills processes that do not handle it.
-              post_hook = "${pkgs.procps}/bin/pkill -USR1 -x 'ms|\\.ms-wrapped' || true";
+              post_hook = "bash ${./templates/mitos/apply.sh}";
             };
           };
         };
