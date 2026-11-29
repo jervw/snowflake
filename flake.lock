@@ -361,6 +361,21 @@
         "type": "github"
       }
     },
+    "inshellah": {
+      "locked": {
+        "lastModified": 1795426402,
+        "narHash": "sha256-jbFVHGu/tAi0AArVSLh76hBamDOgLZ7RQQA6AG6xoeM=",
+        "owner": "manic-systems",
+        "repo": "inshellah",
+        "rev": "57f5f704ed74c015bf1de1aad362e4b2962a3145",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "inshellah",
+        "type": "github"
+      }
+    },
     "luciole": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -758,6 +773,7 @@
         "celler": "celler",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
+        "inshellah": "inshellah",
         "luciole": "luciole",
         "mitos": "mitos",
         "nix-gaming": "nix-gaming",

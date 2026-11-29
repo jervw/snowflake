@@ -7,6 +7,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
+    inshellah.url = "github:manic-systems/inshellah";
     nix-gaming.url = "github:fufexan/nix-gaming";
     noctalia.url = "github:noctalia-dev/noctalia-shell";
     # Tracks the branch CI has pushed to noctalia.cachix.org; no follows to keep cache hits.
@@ -83,6 +84,7 @@
         agenix.nixosModules.default
         celler.nixosModules.cellerd
         impermanence.nixosModule
+        inshellah.nixosModules.default
         nix-index.nixosModules.nix-index
         quadlet-nix.nixosModules.quadlet
         nix-gaming.nixosModules.pipewireLowLatency

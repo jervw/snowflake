@@ -49,7 +49,7 @@ in {
             "pics"
             "vids"
           ]
-          ++ mkDirs ".cache/" ["nix" "noctalia" "rpcs3"]
+          ++ mkDirs ".cache/" ["inshellah" "nix" "noctalia" "rpcs3"]
           ++ mkDirs ".config/" [
             "celler"
             "cider"

@@ -46,7 +46,10 @@ in {
 
     nietos = {
       programs = {
-        shells.fish = mkDefault enabled;
+        shells = {
+          fish = mkDefault enabled;
+          nushell = mkDefault enabled;
+        };
       };
       security = {
         gpg = mkDefault enabled;

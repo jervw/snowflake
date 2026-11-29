@@ -2,7 +2,6 @@
   config,
   lib,
   namespace,
-  pkgs,
   ...
 }: let
   inherit (lib) mkEnableOption mkIf;
@@ -22,39 +21,8 @@ in {
         highlight_resolved_externals = true;
         rm.always_trash = true;
 
-        completions = {
-          algorithm = "fuzzy";
-          external = {
-            enable = true;
-            max_results = 100;
-          };
-        };
+        completions.algorithm = "fuzzy";
       };
-      extraConfig = ''
-        let fish_completer = {|spans|
-          ^${lib.getExe pkgs.fish} --command $"complete '--do-complete=($spans | str replace --all "'" "\\'" | str join ' ')'"
-          | from tsv --flexible --noheaders --no-infer
-          | rename value description
-          | update value {|row|
-            let value = $row.value
-            let needs_quote = ['\' ',' '[' ']' '(' ')' ' ' '\t' "'" '"' '`'] | any {$in in $value}
-
-            if ($needs_quote and ($value | path exists)) {
-              let expanded_path = if ($value starts-with ~) {
-                $value | path expand --no-symlink
-              } else {
-                $value
-              }
-
-              $'"($expanded_path | str replace --all "\"" "\\\"")"'
-            } else {
-              $value
-            }
-          }
-        }
-
-        $env.config.completions.external.completer = $fish_completer
-      '';
     };
   };
 }
