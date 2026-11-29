@@ -26,27 +26,11 @@ in {
         editor = {
           line-number = "relative";
           text-width = 100;
-          bufferline.render-mode = "multiple";
-          rounded-corners = true;
-          color-modes = true;
-          auto-reload = true;
-          true-color = true;
-          undercurl = true;
-          smart-tab.enable = false;
+          bufferline.show = "multiple";
+          statusline.mode.color = true;
+          indent.smart-tab.enable = false;
           breadcrumb.enable = true;
-          lsp.display-inlay-hints = false;
-          end-of-line-diagnostics = "hint";
-          inline-diagnostics.cursor-line = "warning";
-          rainbow-brackets = true;
-          lsp = {
-            display-color-swatches = true;
-            color-swatches-string = "●";
-          };
-          cmdline = {
-            style = "popup";
-            show-icons = false;
-            use-full-height = true;
-          };
+          rainbow-brackets.enable = true;
           soft-wrap = {
             enable = true;
             max-wrap = 25;
@@ -55,7 +39,7 @@ in {
             tab = "→";
             newline = "⏎";
           };
-          cursor-shape = {
+          cursor.shape = {
             insert = "bar";
             normal = "underline";
             select = "bar";
@@ -65,9 +49,9 @@ in {
         };
         keys.normal = {
           A-w = "move_next_sub_word_start";
-          A-b = "move_prev_sub_word_start";
+          A-b = "move_previous_sub_word_start";
           A-e = "move_next_sub_word_end";
-          A-E = "move_prev_sub_word_end";
+          A-E = "move_previous_sub_word_end";
           C-w.x = ":bc";
           X = ["extend_line_up" "extend_to_line_bounds"];
           A-x = "extend_line_above";
