@@ -54,13 +54,14 @@ in {
         allowed-users = ["@wheel"];
         trusted-users = ["root" "@wheel"];
         accept-flake-config = true;
+        connect-timeout = 5;
         substituters = [
           "https://cache.nixos.org"
           "https://nix-community.cachix.org"
           "https://cache.soopy.moe" # Linux T2
           "https://noctalia.cachix.org"
           "https://cache.nixos-cuda.org"
-          # "https://cache.jervw.dev/nix" # disabled: slow/issues
+          "https://cache.jervw.dev/nix"
           "https://nix-gaming.cachix.org"
           "https://artcraft.cachix.org"
         ];
