@@ -98,7 +98,7 @@
 rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 
 # Interface
-"ui.background" = { bg = "background" }
+"ui.background" = {}
 "ui.background.separator" = "outlineVariant"
 
 "ui.cursor" = { fg = "background", bg = "outline" }
@@ -110,7 +110,6 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.debug.breakpoint" = "red"
 "ui.debug.active" = "yellow"
 
-"ui.gutter" = { bg = "background" }
 "ui.gutter.selected" = { bg = "surfaceContainerLow" }
 "ui.linenr" = "outlineVariant"
 "ui.linenr.selected" = { fg = "onSurface", modifiers = ["bold"] }
