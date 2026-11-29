@@ -17,6 +17,8 @@ in {
   };
 
   config = mkIf cfg.enable {
+    home.shellAliases.hx = "ms";
+
     programs.mitos = {
       enable = true;
       defaultEditor = true;
