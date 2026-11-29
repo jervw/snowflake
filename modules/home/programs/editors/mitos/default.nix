@@ -71,7 +71,7 @@ in {
           {
             name = "nix";
             auto-format = true;
-            language-servers = ["nixd" "harper"];
+            language-servers = ["nixd"];
             formatter = {
               command = lib.getExe pkgs.alejandra;
               args = ["-q"];
@@ -79,32 +79,28 @@ in {
           }
           {
             name = "rust";
-            language-servers = ["rust-analyzer" "harper"];
+            language-servers = ["rust-analyzer"];
             auto-format = true;
           }
           {
             name = "python";
-            language-servers = ["pyright" "ruff" "harper"];
+            language-servers = ["pyright" "ruff"];
             auto-format = true;
           }
           {
             name = "markdown";
-            language-servers = ["marksman" "harper" "mpls"];
+            language-servers = ["marksman" "mpls"];
           }
           {
             name = "typescript";
             shebangs = ["deno"];
             roots = ["deno.json" "deno.jsonc" "package.json"];
-            language-servers = ["deno-lsp" "harper"];
+            language-servers = ["deno-lsp"];
             auto-format = true;
           }
         ];
 
         language-server = {
-          harper = {
-            command = "${pkgs.harper}/bin/harper-ls";
-            args = ["--stdio"];
-          };
           mpls = {
             command = lib.getExe pkgs.mpls;
             args = ["--dark-mode" "--enable-emoji"];

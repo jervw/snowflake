@@ -25,6 +25,7 @@ such as "removing" a workaround, "fixing" a deliberate oddity, or missing
 a hidden constraint (upstream bug, ordering requirement, pinned version).
 
 Not acceptable as comments:
+
 - Restating what the line does or what an option means
 - Where a value or file comes from, or why the change was made (put that
   in the commit message or your reply)
