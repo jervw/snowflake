@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }: let
@@ -14,6 +15,10 @@ in {
     enable = mkEnableOption "impermanence";
   };
   config = mkIf cfg.enable {
+    environment.systemPackages = [
+      (pkgs.${namespace}.persist-prune.override {keep = ["password"];})
+    ];
+
     environment.persistence."/persist" = {
       hideMounts = true;
       directories =
