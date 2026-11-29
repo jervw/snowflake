@@ -119,6 +119,7 @@ jobs:
           build_and_push librepods-omarchy .#librepods-omarchy
           build_and_push nixpkgs-webhook .#nixpkgs-webhook
           build_and_push wl-ocr .#wl-ocr
+          build_and_push mitos .#mitos
 
           build_and_push agenix \
             --impure \
@@ -128,14 +129,4 @@ jobs:
                 system = "x86_64-linux";
               in
               flake.inputs.agenix.packages.${system}.default
-            '
-
-          build_and_push helix \
-            --impure \
-            --expr '
-              let
-                flake = builtins.getFlake (toString ./.);
-                system = "x86_64-linux";
-              in
-              flake.inputs.helix.packages.${system}.default
             '

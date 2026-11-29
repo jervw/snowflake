@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }: let
@@ -74,8 +75,14 @@ in {
           wallpaper_scheme = "m3-content";
 
           templates = {
-            builtin_ids = ["btop" "foot" "gtk3" "gtk4" "helix" "luciole" "niri" "qt" "umbriel"];
+            builtin_ids = ["btop" "foot" "gtk3" "gtk4" "luciole" "niri" "qt" "umbriel"];
             community_ids = ["bat" "zathura" "discord" "papirus-icons" "pywalfox" "yazi" "zellij"];
+            user.mitos = mkIf config.programs.mitos.enable {
+              input_path = "${config.programs.noctalia.package}/share/noctalia/assets/templates/helix/helix.toml";
+              output_path = "${config.xdg.configHome}/mitos/themes/noctalia.toml";
+              # Exact match only: SIGUSR1 kills processes that do not handle it.
+              post_hook = "${pkgs.procps}/bin/pkill -USR1 -x 'ms|\\.ms-wrapped' || true";
+            };
           };
         };
 
@@ -97,7 +104,7 @@ in {
       include "noctalia.kdl" optional=true
     '';
     programs = {
-      helix.settings.theme = mkForce "noctalia";
+      mitos.settings.theme = mkForce "noctalia";
       foot.settings.main.include = "${config.xdg.configHome}/foot/themes/noctalia";
       zathura.extraConfig = "include noctaliarc";
       bat.config.theme = "noctalia";

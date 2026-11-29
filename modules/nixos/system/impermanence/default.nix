@@ -83,7 +83,7 @@ in {
             "atuin"
             "PrismLauncher"
             "faugus-launcher"
-            "helix"
+            "mitos"
             "Steam"
             "direnv"
             "osu"

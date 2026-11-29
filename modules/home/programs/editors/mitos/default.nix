@@ -8,16 +8,17 @@
 }: let
   inherit (lib) mkEnableOption mkIf;
 
-  cfg = config.${namespace}.programs.editors.helix;
+  cfg = config.${namespace}.programs.editors.mitos;
 in {
-  options.${namespace}.programs.editors.helix = {
-    enable = mkEnableOption "Enable Helix editor";
+  imports = [./hm-module.nix];
+
+  options.${namespace}.programs.editors.mitos = {
+    enable = mkEnableOption "Enable Mitos editor";
   };
 
   config = mkIf cfg.enable {
-    programs.helix = {
+    programs.mitos = {
       enable = true;
-      package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
       defaultEditor = true;
 
       settings = {

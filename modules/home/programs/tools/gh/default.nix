@@ -28,7 +28,7 @@ in {
       ];
 
       settings = {
-        editor = "hx";
+        editor = "ms";
         prompt = "enabled";
         git_protocol = "ssh";
       };

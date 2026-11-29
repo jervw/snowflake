@@ -28,7 +28,7 @@ in {
     nietos = {
       programs = {
         editors = {
-          helix = mkDefault enabled;
+          mitos = mkDefault enabled;
         };
         shells = {
           fish = mkDefault enabled;

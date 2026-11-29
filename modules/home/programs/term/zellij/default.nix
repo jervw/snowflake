@@ -32,7 +32,7 @@ in {
         rounded_corners = true;
         show_release_notes = false;
         show_setup_screen = false;
-        scrollback_editor = "hx";
+        scrollback_editor = "ms";
 
         keybinds = {
           unbind._args = ["Alt Left" "Alt Down" "Alt Up" "Alt Right" "Alt =" "Alt +" "Alt -"];

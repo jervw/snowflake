@@ -1,6 +1,9 @@
 {
   inputs = {
-    helix.url = "github:jervw/helix";
+    mitos = {
+      url = "github:mitos-editor/mitos/v0.2.1";
+      flake = false;
+    };
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";

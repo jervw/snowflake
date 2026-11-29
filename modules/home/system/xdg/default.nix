@@ -11,7 +11,7 @@
 
   # Applications
   browser = ["librewolf"];
-  editor = ["Helix"];
+  editor = ["Mitos"];
   fileManager = ["dev.noctalia.luciole"];
   imageViewer = ["imv"];
   mediaPlayer = ["mpv"];

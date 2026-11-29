@@ -13,7 +13,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # Lets GIO (Luciole, xdg-open) launch Terminal=true apps like Helix
+    # Lets GIO (Luciole, xdg-open) launch Terminal=true apps like Mitos
     xdg.terminal-exec = {
       enable = true;
       settings.default = ["foot.desktop"];

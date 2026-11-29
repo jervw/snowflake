@@ -18,7 +18,7 @@ in {
       enable = true;
       settings = {
         show_banner = false;
-        buffer_editor = "hx";
+        buffer_editor = "ms";
         highlight_resolved_externals = true;
         rm.always_trash = true;
 
