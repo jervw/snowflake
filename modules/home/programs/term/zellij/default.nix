@@ -7,6 +7,16 @@
   inherit (lib) mkIf;
 
   cfg = config.${namespace}.programs.term.zellij;
+
+  bind = key: action: {bind = {_args = [key];} // action;};
+  directions = {
+    h = "Left";
+    j = "Down";
+    k = "Up";
+    l = "Right";
+  };
+  directionBinds = mod: action:
+    lib.mapAttrsToList (key: dir: bind "${mod} ${key}" (action dir)) directions;
 in {
   options.${namespace}.programs.term.zellij = {
     enable = lib.mkEnableOption "Enable Zellij";
@@ -16,10 +26,25 @@ in {
     programs.zellij = {
       enable = true;
       settings = {
-        simplified_ui = false;
-        pane_frames = false;
+        simplified_ui = true;
+        pane_frames = true;
         show_startup_tips = false;
+        rounded_corners = true;
         show_release_notes = false;
+        show_setup_screen = false;
+        scrollback_editor = "hx";
+
+        keybinds = {
+          unbind._args = ["Alt Left" "Alt Down" "Alt Up" "Alt Right" "Alt =" "Alt +" "Alt -"];
+          shared_except = {
+            _args = ["locked"];
+            _children =
+              [(bind "Alt q" {CloseFocus = {};})]
+              ++ directionBinds "Ctrl Alt" (dir: {Resize._args = ["Increase ${dir}"];})
+              ++ directionBinds "Alt Shift" (dir: {MovePane._args = [dir];})
+              ++ map (n: bind "Alt ${toString n}" {GoToTab._args = [n];}) (lib.range 1 9);
+          };
+        };
 
         terminal = {
           font = "JetBrainsMono Nerd Font";
