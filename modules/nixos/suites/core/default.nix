@@ -36,6 +36,8 @@ in {
       dua
       libarchive
       zmx
+      dix
+      rom
     ];
 
     services.usbmuxd = enabled;
