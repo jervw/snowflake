@@ -69,6 +69,7 @@ in {
         plymouth = true;
         secureBoot = true;
         silentBoot = true;
+        windowsEsp = "475ae918-2e98-423f-96ce-e7a7d2b1752a";
       };
       impermanence = enabled;
     };
