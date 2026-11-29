@@ -27,7 +27,6 @@ in {
   "restic-thor.age".publicKeys = users ++ [thor];
   "restic-fenrir.age".publicKeys = users ++ [fenrir thor];
   "nixpkgs-webhook.age".publicKeys = users ++ systems;
-  "celler.age".publicKeys = users ++ systems;
   "nix-access-tokens.age".publicKeys = users ++ systems;
   "dawarich-env.age".publicKeys = users ++ systems;
   "syncthing.age".publicKeys = users ++ systems;
