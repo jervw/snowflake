@@ -51,6 +51,7 @@ in {
           ]
           ++ mkDirs ".cache/" ["nix" "noctalia" "rpcs3"]
           ++ mkDirs ".config/" [
+            "celler"
             "cider"
             "claude"
             "Equicord"
