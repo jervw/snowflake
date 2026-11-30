@@ -61,9 +61,7 @@ in {
         rust-analyzer = {
           command = "${pkgs.rust-analyzer}/bin/rust-analyzer";
           timeout = 120;
-          config.check = {
-            command = "clippy";
-          };
+          config.check.command = "clippy";
         };
         nixd = {
           command = "${pkgs.nixd}/bin/nixd";
@@ -101,9 +99,7 @@ in {
           config.deno = {
             enable = true;
             unstable = true;
-            suggest.imports.hosts = {
-              "https://deno.land" = true;
-            };
+            suggest.imports.hosts."https://deno.land" = true;
             inlayHints = {
               parameterNames.enabled = "all";
               parameterTypes.enabled = true;
