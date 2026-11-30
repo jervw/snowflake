@@ -2,12 +2,12 @@
   config,
   lib,
   inputs,
+  host,
   namespace,
   ...
 }: let
   inherit (lib) concatMapStrings mkIf mkOption mkEnableOption types;
   cfg = config.${namespace}.system.backup;
-  host = config.networking.hostName;
   globalExcludes = import ./excludes.nix;
 in {
   options.${namespace}.system.backup = {

@@ -2,12 +2,12 @@
   config,
   lib,
   pkgs,
+  host,
   namespace,
   ...
 }: let
   inherit (lib) escapeShellArg escapeShellArgs mkIf mkMerge mkOption types;
   cfg = config.${namespace}.system.backup;
-  host = config.networking.hostName;
   sqliteDumps = "/var/backup/sqlite";
 in {
   options.${namespace}.system.backup.sqliteDirs = mkOption {

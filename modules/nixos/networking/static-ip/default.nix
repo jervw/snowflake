@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  host,
   namespace,
   ...
 }: let
@@ -59,7 +60,7 @@ in {
     networking = {
       networkmanager.enable = lib.mkForce false;
       useDHCP = lib.mkForce false;
-      hostId = builtins.substring 0 8 (builtins.hashString "md5" config.networking.hostName);
+      hostId = builtins.substring 0 8 (builtins.hashString "md5" host);
 
       interfaces.${cfg.adapter} = {
         ipv4.addresses =
