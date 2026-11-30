@@ -9,6 +9,28 @@
   cfg = config.${namespace}.programs.editors.mitos;
 in {
   config = lib.mkIf cfg.enable {
+    programs.mitos.extraPackages = with pkgs; [
+      # Markdown
+      marksman
+
+      # Rust
+      cargo
+      clippy
+      rustc
+      rustfmt
+
+      # Go
+      delve
+      go
+      golangci-lint
+      golangci-lint-langserver
+      gopls
+
+      # Zig
+      zig
+      zls
+    ];
+
     programs.mitos.languages = {
       language = [
         {
