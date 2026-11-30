@@ -1,8 +1,6 @@
 {
   config,
   lib,
-  pkgs,
-  inputs,
   namespace,
   ...
 }: let
@@ -10,7 +8,7 @@
 
   cfg = config.${namespace}.programs.editors.mitos;
 in {
-  imports = [./hm-module.nix];
+  imports = lib.snowfall.fs.get-non-default-nix-files-recursive ./.;
 
   options.${namespace}.programs.editors.mitos = {
     enable = mkEnableOption "Enable Mitos editor";
@@ -28,8 +26,12 @@ in {
         editor = {
           line-number = "relative";
           text-width = 100;
+          icons = true;
           bufferline.show = "multiple";
-          statusline.mode.color = true;
+          statusline = {
+            mode.color = true;
+            right = ["diagnostics" "code-action-hint" "selections" "register" "search-position" "position" "file-encoding"];
+          };
           indent.smart-tab.enable = false;
           breadcrumb.enable = true;
           rainbow-brackets.enable = true;
@@ -48,6 +50,36 @@ in {
           };
           indent-guides.render = true;
           gutters.line-numbers.min-width = 1;
+          lsp.code-lenses.enable = false;
+          diff.engine = "auto";
+          file-explorer = {
+            git-ignore = true;
+            git-global = true;
+            git-exclude = true;
+          };
+          command-line.show = "auto";
+          rulers = {
+            columns = [101];
+            style = "glyph";
+          };
+          spelling = {
+            languages = ["en_US"];
+            ignore-regexes = ["^[A-Z0-9_]+$"];
+            min-word-length = 3;
+          };
+        };
+        commands = {
+          ":hints" = ":toggle lsp.inlay-hints.enable";
+          ":browse" = '':sh gh browse "%{buffer_name}:%{cursor_line}"'';
+          ":copy-path" = '':sh wl-copy "%{buffer_name}"'';
+          ":repo" = ":sh gh repo view --web";
+          ":nospell" = ":set-spelling-language off";
+          ":f" = ":format";
+          ":c" = ":buffer-close";
+          ":W" = ":write";
+          ":Wq" = ":write-quit";
+          ":WQ" = ":write-quit";
+          ":X" = ":exit";
         };
         keys.normal = {
           A-w = "move_next_sub_word_start";
@@ -57,116 +89,38 @@ in {
           C-w.x = ":bc";
           X = ["extend_line_up" "extend_to_line_bounds"];
           A-x = "extend_line_above";
+          A-p = "paste_after_all";
+          A-P = "paste_before_all";
         };
         keys.normal.space = {
-          c = ":lsp-workspace-command";
-          o = ":sh gh repo view --web";
+          t = {
+            label = "Lazygit";
+            command = ":echo %sh_interactive{lazygit </dev/tty >/dev/tty}";
+          };
+          c = {
+            label = "LSP workspace command";
+            command = ":lsp-workspace-command";
+          };
+          o = {
+            label = "Open repo in browser";
+            command = ":repo";
+          };
+          n = {
+            label = "Yazi";
+            command = '':open %sh_interactive{f=$(mktemp); yazi "%{buffer_name}" --chooser-file="$f" </dev/tty >/dev/tty; cat "$f"; rm -f "$f"}'';
+          };
+          m = "snippet_picker";
+        };
+        keys.buffer-picker.C-x = "close_buffer";
+        keys.insert = {
+          A-n = "snippet_next_choice";
+          A-p = "snippet_previous_choice";
         };
         keys.select = {
           X = ["extend_line_up" "extend_to_line_bounds"];
           A-x = "extend_line_above";
-        };
-      };
-
-      languages = {
-        language = [
-          {
-            name = "nix";
-            auto-format = true;
-            language-servers = ["nixd"];
-            formatter = {
-              command = lib.getExe pkgs.alejandra;
-              args = ["-q"];
-            };
-          }
-          {
-            name = "rust";
-            language-servers = ["rust-analyzer"];
-            auto-format = true;
-          }
-          {
-            name = "python";
-            language-servers = ["pyright" "ruff"];
-            auto-format = true;
-          }
-          {
-            name = "markdown";
-            language-servers = ["marksman" "mpls"];
-          }
-          {
-            name = "typescript";
-            shebangs = ["deno"];
-            roots = ["deno.json" "deno.jsonc" "package.json"];
-            language-servers = ["deno-lsp"];
-            auto-format = true;
-          }
-        ];
-
-        language-server = {
-          mpls = {
-            command = lib.getExe pkgs.mpls;
-            args = ["--dark-mode" "--enable-emoji"];
-          };
-          clangd = {
-            command = "${pkgs.clang-tools}/bin/clangd";
-            clangd.fallbackFlags = ["-std=c++2b"];
-          };
-          rust-analyzer = {
-            command = "${pkgs.rust-analyzer}/bin/rust-analyzer";
-            timeout = 120;
-            config.check = {
-              command = "clippy";
-            };
-          };
-          nixd = {
-            command = "${pkgs.nixd}/bin/nixd";
-            args = ["--inlay-hints=true"];
-            config.nixd.options = let
-              options = "(builtins.getFlake \"${inputs.self}\").nixosConfigurations.loki.options";
-            in {
-              nixos.expr = options;
-              home-manager.expr = options + ".home-manager.users.type.getSubOptions []";
-            };
-          };
-          pyright = {
-            command = "${pkgs.pyright}/bin/pyright-langserver";
-            args = ["--stdio"];
-            config = {
-              reportUnusedImport = true;
-              reportMissingTypeStubs = false;
-              python.analysis = {
-                typeCheckingMode = "basic";
-                autoImportCompletions = true;
-              };
-            };
-          };
-          qmlls = {
-            command = "${pkgs.kdePackages.qtdeclarative}/bin/qmlls";
-            args = ["-E"];
-          };
-          ruff = {
-            command = "${pkgs.ruff}/bin/ruff";
-            args = ["server"];
-          };
-          deno-lsp = {
-            command = "${pkgs.deno}/bin/deno";
-            args = ["lsp"];
-            config.deno = {
-              enable = true;
-              unstable = true;
-              suggest.imports.hosts = {
-                "https://deno.land" = true;
-              };
-              inlayHints = {
-                parameterNames.enabled = "all";
-                parameterTypes.enabled = true;
-                variableTypes.enabled = true;
-                propertyDeclarationTypes.enabled = true;
-                functionLikeReturnTypes.enabled = true;
-                enumMemberValues.enabled = true;
-              };
-            };
-          };
+          A-p = "paste_after_all";
+          A-P = "paste_before_all";
         };
       };
     };
