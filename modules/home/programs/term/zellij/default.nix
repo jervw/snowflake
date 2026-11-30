@@ -17,6 +17,7 @@
   };
   directionBinds = mod: action:
     lib.mapAttrsToList (key: dir: bind "${mod} ${key}" (action dir)) directions;
+  scrollbackUnbinds = {unbind._args = ["PageDown" "PageUp" "Left" "Right" "Up" "Down"];};
 in {
   options.${namespace}.programs.term.zellij = {
     enable = lib.mkEnableOption "Enable Zellij";
@@ -25,6 +26,8 @@ in {
   config = mkIf cfg.enable {
     programs.zellij = {
       enable = true;
+      # TODO: Explore pkgs.zellijPlugins
+      # plugins = [];
       settings = {
         simplified_ui = true;
         pane_frames = true;
@@ -35,7 +38,9 @@ in {
         scrollback_editor = "ms";
 
         keybinds = {
-          unbind._args = ["Alt Left" "Alt Down" "Alt Up" "Alt Right" "Alt =" "Alt +" "Alt -"];
+          unbind._args = ["Alt Left" "Alt Down" "Alt Up" "Alt Right" "Alt =" "Alt +" "Alt -" "Ctrl n" "Ctrl h"];
+          scroll = scrollbackUnbinds;
+          search = scrollbackUnbinds;
           shared_except = {
             _args = ["locked"];
             _children =
