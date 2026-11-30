@@ -44,7 +44,21 @@ in {
           shared_except = {
             _args = ["locked"];
             _children =
-              [(bind "Alt q" {CloseFocus = {};})]
+              [
+                (bind "Alt q" {CloseFocus = {};})
+                (bind "Alt g" {
+                  Run = {
+                    _args = ["lazygit"];
+                    name = "lazygit";
+                    floating = true;
+                    close_on_exit = true;
+                    width = "80%";
+                    height = "80%";
+                    x = "10%";
+                    y = "10%";
+                  };
+                })
+              ]
               ++ directionBinds "Ctrl Alt" (dir: {Resize._args = ["Increase ${dir}"];})
               ++ directionBinds "Alt Shift" (dir: {MovePane._args = [dir];})
               ++ map (n: bind "Alt ${toString n}" {GoToTab._args = [n];}) (lib.range 1 9);
