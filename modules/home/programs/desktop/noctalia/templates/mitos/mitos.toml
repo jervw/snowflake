@@ -126,7 +126,7 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.bufferline.background" = { bg = "surfaceContainerLowest" }
 
 "ui.popup" = { fg = "onSurface", bg = "surfaceContainerLow" }
-"ui.popup.info" = { fg = "onSurface", bg = "surfaceContainerLow" }
+"ui.popup.info" = { fg = "onSurface" }
 "ui.border" = "outlineVariant"
 "ui.picker.header" = { fg = "primary", modifiers = ["bold"] }
 "ui.picker.header.column" = "onSurfaceVariant"
@@ -141,7 +141,7 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.text.directory" = "primary"
 "ui.text.symlink" = { fg = "tertiary", modifiers = ["italic"] }
 
-"ui.virtual.ruler" = { bg = "surfaceContainerLow" }
+"ui.virtual.ruler" = { bg = "surfaceContainerLow", fg = "outlineVariant" }
 "ui.virtual.whitespace" = "outlineVariant"
 "ui.virtual.trailing_whitespace" = "red"
 "ui.virtual.indent-guide" = "outlineVariant"
