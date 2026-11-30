@@ -64,6 +64,7 @@ in {
             "gh"
             "heroic"
             "librewolf"
+            "mitos/spelling"
             "noctalia"
             "nushell"
             "millennium"
@@ -94,7 +95,7 @@ in {
             "ZapZap"
             "zellij"
           ]
-          ++ mkDirs ".local/state/" ["syncthing" "wireplumber" "noctalia"]
+          ++ mkDirs ".local/state/" ["syncthing" "wireplumber" "noctalia" "mitos"]
           ++ [
             {
               directory = ".gnupg";
