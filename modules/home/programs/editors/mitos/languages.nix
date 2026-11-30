@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  host,
   namespace,
   ...
 }: let
@@ -71,7 +72,7 @@ in {
           command = "${pkgs.nixd}/bin/nixd";
           args = ["--inlay-hints=true"];
           config.nixd.options = let
-            options = "(builtins.getFlake \"${inputs.self}\").nixosConfigurations.loki.options";
+            options = "(builtins.getFlake \"${inputs.self}\").nixosConfigurations.${host}.options";
           in {
             nixos.expr = options;
             home-manager.expr = options + ".home-manager.users.type.getSubOptions []";
