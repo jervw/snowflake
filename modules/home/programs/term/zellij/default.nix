@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }: let
@@ -48,14 +49,12 @@ in {
                 (bind "Alt q" {CloseFocus = {};})
                 (bind "Alt g" {
                   Run = {
-                    _args = ["lazygit"];
-                    name = "lazygit";
-                    floating = true;
-                    close_on_exit = true;
-                    width = "80%";
-                    height = "80%";
-                    x = "10%";
-                    y = "10%";
+                    _args = [
+                      "sh"
+                      "-c"
+                      "${pkgs.procps}/bin/pkill -x lazygit || ${lib.getExe config.programs.zellij.package} run -fc -n lazygit --width 80% --height 80% -x 10% -y 10% -- lazygit"
+                    ];
+                    background = true;
                   };
                 })
               ]
