@@ -108,10 +108,6 @@ in {
                 label = "LSP workspace command";
                 command = ":lsp-workspace-command";
               };
-              g = {
-                label = "Lazygit";
-                command = ":echo %sh_interactive{lazygit </dev/tty >/dev/tty}";
-              };
               m = "snippet_picker";
               n = {
                 label = "Yazi";
