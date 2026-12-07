@@ -8,6 +8,10 @@
   ...
 }: let
   cfg = config.${namespace}.programs.editors.mitos;
+  copilot = {
+    name = "copilot";
+    only-features = ["inline-completion"];
+  };
 in {
   config = lib.mkIf cfg.enable {
     programs.mitos.extraPackages = with pkgs; [
@@ -37,7 +41,7 @@ in {
         {
           name = "nix";
           auto-format = true;
-          language-servers = ["nixd"];
+          language-servers = ["nixd" copilot];
           formatter = {
             command = lib.getExe pkgs.alejandra;
             args = ["-q"];
@@ -45,12 +49,28 @@ in {
         }
         {
           name = "rust";
-          language-servers = ["rust-analyzer"];
+          language-servers = ["rust-analyzer" copilot];
           auto-format = true;
         }
         {
           name = "python";
           auto-format = true;
+          language-servers = [
+            {alternatives = ["ty" "basedpyright" "pyright" "pylsp" "jedi" "zuban"];}
+            {
+              name = "ruff";
+              only-features = ["diagnostics" "code-action" "format"];
+            }
+            copilot
+          ];
+        }
+        {
+          name = "go";
+          language-servers = ["gopls" "golangci-lint-lsp" copilot];
+        }
+        {
+          name = "zig";
+          language-servers = ["zls" copilot];
         }
         {
           name = "markdown";
@@ -59,6 +79,20 @@ in {
       ];
 
       language-server = {
+        copilot = {
+          command = lib.getExe pkgs.copilot-language-server;
+          args = ["--stdio"];
+          config = {
+            editorInfo = {
+              name = "Mitos";
+              version = lib.getVersion config.programs.mitos.package;
+            };
+            editorPluginInfo = {
+              name = "copilot-language-server";
+              version = lib.getVersion pkgs.copilot-language-server;
+            };
+          };
+        };
         mpls = {
           command = lib.getExe pkgs.mpls;
           args = ["--dark-mode" "--enable-emoji"];

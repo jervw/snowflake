@@ -36,6 +36,7 @@ in {
           gutters.line-numbers.min-width = 1;
           indent-guides.render = true;
           indent.smart-tab.enable = false;
+          inline-completion.auto-trigger = false;
           lsp.code-lenses.enable = false;
           rainbow-brackets.enable = true;
 
@@ -80,6 +81,7 @@ in {
           ":WQ" = ":write-quit";
           ":X" = ":exit";
 
+          ":copilot" = ":toggle inline-completion.auto-trigger";
           ":hints" = ":toggle lsp.inlay-hints.enable";
           ":nospell" = ":set-spelling-language off";
 
@@ -131,6 +133,12 @@ in {
           insert = {
             A-n = "snippet_next_choice";
             A-p = "snippet_previous_choice";
+
+            C-y = "inline_completion_accept";
+            C-e = "inline_completion_dismiss";
+            "A-\\" = "inline_completion_trigger";
+            "A-]" = "inline_completion_next";
+            "A-[" = "inline_completion_previous";
           };
 
           buffer-picker.C-x = "close_buffer";
