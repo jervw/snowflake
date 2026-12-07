@@ -22,7 +22,7 @@ in {
     programs.yazi = {
       enable = true;
       settings = {
-        manager = {
+        mgr = {
           layout = [1 4 3];
           sort_by = "alphabetical";
           sort_sensitive = true;
