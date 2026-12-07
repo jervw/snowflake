@@ -16,7 +16,7 @@ in {
       description = "Reverse proxy host name for the Pocket-id service";
     };
     port = mkOption {
-      type = lib.types.number;
+      type = lib.types.port;
       default = 1411;
     };
   };

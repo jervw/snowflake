@@ -18,7 +18,7 @@ in {
     };
 
     port = lib.mkOption {
-      type = lib.types.number;
+      type = lib.types.port;
       default = 8282;
       description = "Host port for the Wallos service";
     };

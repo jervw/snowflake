@@ -15,7 +15,7 @@ in {
       description = "Reverse proxy host name for the Tautulli service";
     };
     port = mkOption {
-      type = lib.types.number;
+      type = lib.types.port;
       default = 8181;
     };
   };

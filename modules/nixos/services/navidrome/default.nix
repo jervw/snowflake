@@ -15,7 +15,7 @@ in {
       description = "Reverse proxy host name for the Navidrome service";
     };
     port = mkOption {
-      type = lib.types.number;
+      type = lib.types.port;
       default = 4533;
     };
   };

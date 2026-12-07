@@ -10,7 +10,7 @@ in {
   options.${namespace}.services.flaresolverr = {
     enable = mkEnableOption "Flaresolverr service";
     port = mkOption {
-      type = lib.types.number;
+      type = lib.types.port;
       default = 8191;
     };
   };
