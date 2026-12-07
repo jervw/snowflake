@@ -26,7 +26,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    nietos.hardware.audio = enabled;
+    ${namespace}.hardware.audio = enabled;
 
     environment.systemPackages = [zoneout];
 

@@ -44,7 +44,7 @@ in {
 
     networking.nftables.enable = mkForce true;
 
-    nietos = {
+    ${namespace} = {
       programs = {
         shells = {
           fish = mkDefault enabled;

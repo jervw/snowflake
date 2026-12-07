@@ -47,7 +47,7 @@ in {
       NIXOS_OZONE_WL = 1;
     };
 
-    nietos = {
+    ${namespace} = {
       theme.enable = true;
       programs = {
         desktop = {

@@ -15,7 +15,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    nietos = {
+    ${namespace} = {
       programs = {
         apps = {
           gpu-screen-recorder = mkDefault enabled;

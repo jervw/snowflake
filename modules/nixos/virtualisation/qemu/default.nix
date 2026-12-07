@@ -35,6 +35,6 @@ in {
       spiceUSBRedirection.enable = true;
     };
 
-    nietos.user.extraGroups = ["kvm" "libvirtd"];
+    ${namespace}.user.extraGroups = ["kvm" "libvirtd"];
   };
 }

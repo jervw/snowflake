@@ -25,7 +25,7 @@ in {
       fd
     ];
 
-    nietos = {
+    ${namespace} = {
       programs = {
         editors = {
           mitos = mkDefault enabled;

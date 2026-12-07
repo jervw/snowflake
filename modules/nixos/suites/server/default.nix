@@ -14,7 +14,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    nietos = {
+    ${namespace} = {
       services = {
         adguard = mkDefault enabled;
         beszel.hub = mkDefault enabled;

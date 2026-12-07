@@ -28,7 +28,7 @@ in {
       ]
       ++ cfg.extra-packages;
 
-    nietos = {
+    ${namespace} = {
       user.extraGroups = ["audio"];
     };
 

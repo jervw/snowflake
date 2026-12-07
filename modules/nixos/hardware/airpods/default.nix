@@ -22,7 +22,7 @@ in {
       })
     ];
 
-    nietos = {
+    ${namespace} = {
       hardware = {
         audio = enabled;
         bluetooth = {

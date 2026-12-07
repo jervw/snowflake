@@ -24,6 +24,6 @@ in {
       enable = true;
     };
 
-    nietos.user.extraGroups = ["docker"];
+    ${namespace}.user.extraGroups = ["docker"];
   };
 }

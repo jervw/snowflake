@@ -21,7 +21,7 @@ in {
       osu-mime
     ];
 
-    nietos = {
+    ${namespace} = {
       programs = {
         addons = {
           gamescope = mkDefault enabled;
