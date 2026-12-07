@@ -11,7 +11,7 @@
   cfg = config.${namespace}.programs.tools.git;
 in {
   options.${namespace}.programs.tools.git = {
-    enable = mkEnableOption "Enable git";
+    enable = mkEnableOption "git";
     userName = mkOpt types.str user.name "The name to configure git with.";
     userEmail = mkOpt types.str user.email "The email to configure git with.";
     signByDefault = mkOpt types.bool true "Whether to sign commits by default.";

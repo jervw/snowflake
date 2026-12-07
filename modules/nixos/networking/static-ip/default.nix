@@ -30,7 +30,7 @@
     else cfg.gateway;
 in {
   options.${namespace}.networking.static-ip = {
-    enable = mkEnableOption "Enable static IP configuration (IPv4)";
+    enable = mkEnableOption "static IP configuration (IPv4)";
     adapter = mkOption {
       type = types.str;
       description = "The name of the network adapter (e.g. enp4s0)";

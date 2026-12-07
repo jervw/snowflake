@@ -13,7 +13,7 @@
   meta = inputs.self.snowfall.config.meta;
 in {
   options.${namespace}.suites.core = {
-    enable = mkEnableOption "Whether to enable the Core suite.";
+    enable = mkEnableOption "the Core suite";
   };
 
   config = mkIf cfg.enable {

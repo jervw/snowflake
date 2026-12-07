@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.apps.discord;
 in {
   options.${namespace}.programs.apps.discord = {
-    enable = lib.mkEnableOption "Enable Discord";
+    enable = lib.mkEnableOption "Discord";
   };
   config = mkIf cfg.enable {
     programs.nixcord = {

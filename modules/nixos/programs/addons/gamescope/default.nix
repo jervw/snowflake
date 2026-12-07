@@ -7,7 +7,7 @@
   cfg = config.${namespace}.programs.addons.gamescope;
 in {
   options.${namespace}.programs.addons.gamescope = {
-    enable = lib.mkEnableOption "Enable Gamescope";
+    enable = lib.mkEnableOption "Gamescope";
   };
 
   config = lib.mkIf cfg.enable {

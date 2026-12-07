@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.flaresolverr;
 in {
   options.${namespace}.services.flaresolverr = {
-    enable = mkEnableOption "Enable Flaresolverr service";
+    enable = mkEnableOption "Flaresolverr service";
     port = mkOption {
       type = lib.types.number;
       default = 8191;

@@ -11,7 +11,7 @@
   user = config.${namespace}.user.name;
 in {
   options.${namespace}.programs.desktop.greetd = {
-    enable = lib.mkEnableOption "Enable greetd with Noctalia Greeter";
+    enable = lib.mkEnableOption "greetd with Noctalia Greeter";
   };
 
   config = mkIf cfg.enable {

@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.plex;
 in {
   options.${namespace}.services.plex = {
-    enable = mkEnableOption "Enable Plex service";
+    enable = mkEnableOption "Plex service";
     host = mkOption {
       type = lib.types.str;
       default = "plex.jervw.dev";

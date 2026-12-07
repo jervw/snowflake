@@ -9,7 +9,7 @@
   cfg = config.${namespace}.services.karakeep;
 in {
   options.${namespace}.services.karakeep = {
-    enable = mkEnableOption "Enable Karakeep service";
+    enable = mkEnableOption "Karakeep service";
     host = mkOption {
       type = lib.types.str;
       default = "save.jervw.dev";

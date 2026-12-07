@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.atuin;
 in {
   options.${namespace}.programs.tools.atuin = {
-    enable = lib.mkEnableOption "Enable atuin";
+    enable = lib.mkEnableOption "atuin";
   };
 
   config = mkIf cfg.enable {

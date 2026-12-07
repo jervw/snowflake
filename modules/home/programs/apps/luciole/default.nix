@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.apps.luciole;
 in {
   options.${namespace}.programs.apps.luciole = {
-    enable = lib.mkEnableOption "Enable Luciole";
+    enable = lib.mkEnableOption "Luciole";
   };
 
   config = mkIf cfg.enable {

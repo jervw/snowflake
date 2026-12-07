@@ -10,7 +10,7 @@
   cfg = config.${namespace}.services.caddy;
 in {
   options.${namespace}.services.caddy = {
-    enable = mkEnableOption "Enable Caddy service";
+    enable = mkEnableOption "Caddy service";
   };
 
   config = mkIf cfg.enable {

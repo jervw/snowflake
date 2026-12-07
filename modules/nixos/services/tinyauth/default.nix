@@ -9,7 +9,7 @@
   cfg = config.${namespace}.services.tinyauth;
 in {
   options.${namespace}.services.tinyauth = {
-    enable = mkEnableOption "Enable Tinyauth service";
+    enable = mkEnableOption "Tinyauth service";
     host = mkOption {
       type = lib.types.str;
       default = "auth.jervw.dev";

@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.tautulli;
 in {
   options.${namespace}.services.tautulli = {
-    enable = mkEnableOption "Enable Tautulli service";
+    enable = mkEnableOption "Tautulli service";
     host = mkOption {
       type = lib.types.str;
       default = "tautulli.jervw.dev";

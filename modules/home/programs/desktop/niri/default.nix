@@ -7,7 +7,7 @@
   cfg = config.${namespace}.programs.desktop.niri;
 in {
   options.${namespace}.programs.desktop.niri = {
-    enable = lib.mkEnableOption "Enable niri";
+    enable = lib.mkEnableOption "niri";
   };
 
   imports = lib.snowfall.fs.get-non-default-nix-files ./.;

@@ -11,7 +11,7 @@ in {
   imports = lib.snowfall.fs.get-non-default-nix-files-recursive ./.;
 
   options.${namespace}.programs.editors.mitos = {
-    enable = mkEnableOption "Enable Mitos editor";
+    enable = mkEnableOption "Mitos editor";
   };
 
   config = mkIf cfg.enable {

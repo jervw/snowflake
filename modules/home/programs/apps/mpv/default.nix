@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.apps.mpv;
 in {
   options.${namespace}.programs.apps.mpv = {
-    enable = lib.mkEnableOption "Enable mpv";
+    enable = lib.mkEnableOption "mpv";
   };
 
   config = mkIf cfg.enable {

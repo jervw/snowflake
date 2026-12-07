@@ -21,7 +21,7 @@
   scrollbackUnbinds = {unbind._args = ["PageDown" "PageUp" "Left" "Right" "Up" "Down"];};
 in {
   options.${namespace}.programs.term.zellij = {
-    enable = lib.mkEnableOption "Enable Zellij";
+    enable = lib.mkEnableOption "Zellij";
   };
 
   config = mkIf cfg.enable {

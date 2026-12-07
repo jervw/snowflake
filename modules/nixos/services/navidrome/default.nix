@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.navidrome;
 in {
   options.${namespace}.services.navidrome = {
-    enable = mkEnableOption "Enable Navidrome service";
+    enable = mkEnableOption "Navidrome service";
     host = mkOption {
       type = lib.types.str;
       default = "music.jervw.dev";

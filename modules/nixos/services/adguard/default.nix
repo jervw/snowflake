@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.adguard;
 in {
   options.${namespace}.services.adguard = {
-    enable = mkEnableOption "Enable AdGuard Home service";
+    enable = mkEnableOption "AdGuard Home service";
     host = mkOption {
       type = lib.types.str;
       default = "dns.jervw.dev";

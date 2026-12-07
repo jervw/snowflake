@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.fastfetch;
 in {
   options.${namespace}.programs.tools.fastfetch = {
-    enable = lib.mkEnableOption "Enable fastfetch";
+    enable = lib.mkEnableOption "fastfetch";
   };
 
   config = mkIf cfg.enable {

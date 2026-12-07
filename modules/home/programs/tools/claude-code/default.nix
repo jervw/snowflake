@@ -38,7 +38,7 @@
   };
 in {
   options.${namespace}.programs.tools.claude-code = {
-    enable = lib.mkEnableOption "Enable Claude Code";
+    enable = lib.mkEnableOption "Claude Code";
   };
 
   config = mkIf cfg.enable {

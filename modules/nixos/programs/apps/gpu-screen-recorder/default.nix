@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.apps.gpu-screen-recorder;
 in {
   options.${namespace}.programs.apps.gpu-screen-recorder = {
-    enable = lib.mkEnableOption "Enable Steam";
+    enable = lib.mkEnableOption "GPU Screen Recorder";
   };
 
   config = mkIf cfg.enable {

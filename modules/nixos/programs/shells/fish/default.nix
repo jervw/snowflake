@@ -11,7 +11,7 @@
   inherit (config.${namespace}) user;
 in {
   options.${namespace}.programs.shells.fish = {
-    enable = lib.mkEnableOption "Enable Fish shell";
+    enable = lib.mkEnableOption "Fish shell";
   };
 
   config = mkIf cfg.enable {

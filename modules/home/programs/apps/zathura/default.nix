@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.apps.zathura;
 in {
   options.${namespace}.programs.apps.zathura = {
-    enable = lib.mkEnableOption "Enable zathura";
+    enable = lib.mkEnableOption "zathura";
   };
 
   config = mkIf cfg.enable {

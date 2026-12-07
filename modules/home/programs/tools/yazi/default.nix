@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.tools.yazi;
 in {
   options.${namespace}.programs.tools.yazi = {
-    enable = lib.mkEnableOption "Enable yazi";
+    enable = lib.mkEnableOption "yazi";
   };
 
   config = mkIf cfg.enable {

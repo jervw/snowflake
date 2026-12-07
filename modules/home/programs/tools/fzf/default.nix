@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.tools.fzf;
 in {
   options.${namespace}.programs.tools.fzf = {
-    enable = lib.mkEnableOption "Enable fzf";
+    enable = lib.mkEnableOption "fzf";
   };
 
   config = mkIf cfg.enable {

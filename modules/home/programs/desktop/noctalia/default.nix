@@ -7,7 +7,7 @@
   cfg = config.${namespace}.programs.desktop.noctalia;
 in {
   options.${namespace}.programs.desktop.noctalia = {
-    enable = lib.mkEnableOption "Enable Noctalia";
+    enable = lib.mkEnableOption "Noctalia";
   };
 
   imports = lib.snowfall.fs.get-non-default-nix-files-recursive ./.;

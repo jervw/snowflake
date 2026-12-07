@@ -8,7 +8,7 @@
   cfg = config.${namespace}.security.yubikey;
 in {
   options.${namespace}.security.yubikey = {
-    enable = lib.mkEnableOption "Enable Yubikey authentication";
+    enable = lib.mkEnableOption "Yubikey authentication";
   };
 
   config = lib.mkIf cfg.enable {

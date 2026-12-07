@@ -11,7 +11,7 @@
   globalExcludes = import ./excludes.nix;
 in {
   options.${namespace}.system.backup = {
-    enable = mkEnableOption "Enable backups with Restic";
+    enable = mkEnableOption "backups with Restic";
     serverAddress = mkOption {
       type = types.str;
       default = "thor:8069";

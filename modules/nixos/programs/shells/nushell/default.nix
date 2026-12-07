@@ -12,7 +12,7 @@
   inherit (config.${namespace}) user;
 in {
   options.${namespace}.programs.shells.nushell = {
-    enable = mkEnableOption "Enable Nushell completions via inshellah";
+    enable = mkEnableOption "Nushell completions via inshellah";
   };
 
   config = mkIf cfg.enable {

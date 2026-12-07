@@ -14,7 +14,7 @@
   windows = ["insecure"];
 in {
   options.${namespace}.services.nfs-server = with types; {
-    enable = mkEnableOption "Enable NFS-server service";
+    enable = mkEnableOption "NFS-server service";
     clients =
       mkOpt (attrsOf (listOf str)) {
         # loki

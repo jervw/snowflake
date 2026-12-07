@@ -11,7 +11,7 @@
   cfg = config.${namespace}.suites.gaming;
 in {
   options.${namespace}.suites.gaming = {
-    enable = mkEnableOption "gaming applications ";
+    enable = mkEnableOption "gaming applications";
     enableEmulators = mkOpt types.bool true "Whether to enable emulators.";
   };
 

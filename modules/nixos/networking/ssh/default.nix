@@ -12,7 +12,7 @@
   personalKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE5Os/AVZksrvTZ2+TNKUfCUpxlQUWYau97i0HyHV8Fn openpgp:0x41D6C915";
 in {
   options.${namespace}.networking.ssh = {
-    enable = mkEnableOption "Whether to enable OpenSSH";
+    enable = mkEnableOption "OpenSSH";
 
     gpgAgent = mkOption {
       type = types.bool;

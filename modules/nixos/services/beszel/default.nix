@@ -11,7 +11,7 @@
 in {
   options.${namespace}.services.beszel = {
     hub = {
-      enable = mkEnableOption "Enable the Beszel monitoring hub";
+      enable = mkEnableOption "the Beszel monitoring hub";
       host = mkOption {
         type = lib.types.str;
         default = "monitoring.jervw.dev";
@@ -25,7 +25,7 @@ in {
     };
 
     agent = {
-      enable = mkEnableOption "Enable the Beszel monitoring agent";
+      enable = mkEnableOption "the Beszel monitoring agent";
       port = mkOption {
         type = lib.types.port;
         default = 45876;

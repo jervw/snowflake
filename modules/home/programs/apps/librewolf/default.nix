@@ -11,7 +11,7 @@
   configPath = "${config.xdg.configHome}/librewolf/librewolf";
 in {
   options.${namespace}.programs.apps.librewolf = {
-    enable = lib.mkEnableOption "Enable LibreWolf";
+    enable = lib.mkEnableOption "LibreWolf";
   };
 
   config = mkIf cfg.enable {

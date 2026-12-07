@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.addons.ntsync;
 in {
   options.${namespace}.programs.addons.ntsync = {
-    enable = lib.mkEnableOption "Enable ntsync support";
+    enable = lib.mkEnableOption "ntsync support";
   };
 
   config = mkIf cfg.enable {

@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.nix-your-shell;
 in {
   options.${namespace}.programs.tools.nix-your-shell = {
-    enable = lib.mkEnableOption "Enable nix-your-shell";
+    enable = lib.mkEnableOption "nix-your-shell";
   };
 
   config = mkIf cfg.enable {

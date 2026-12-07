@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.mediarr;
 in {
   options.${namespace}.services.mediarr = {
-    enable = mkEnableOption "Enables Radarr, Sonarr, Lidarr, Prowlarr and Bazarr services";
+    enable = mkEnableOption "Radarr, Sonarr, Lidarr, Prowlarr and Bazarr services";
   };
 
   config = mkIf cfg.enable {

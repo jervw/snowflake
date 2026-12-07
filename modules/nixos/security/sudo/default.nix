@@ -7,7 +7,7 @@
   cfg = config.${namespace}.security.sudo;
 in {
   options.${namespace}.security.sudo = {
-    enable = lib.mkEnableOption "Replacing sudo with sudo-rs";
+    enable = lib.mkEnableOption "sudo-rs in place of sudo";
   };
 
   config = lib.mkIf cfg.enable {

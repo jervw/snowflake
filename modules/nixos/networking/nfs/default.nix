@@ -9,7 +9,7 @@
   cfg = config.${namespace}.networking.nfs;
 in {
   options.${namespace}.networking.nfs = {
-    enable = lib.mkEnableOption "Enable Tailscale connected NFS storage";
+    enable = lib.mkEnableOption "Tailscale connected NFS storage";
   };
 
   config = mkIf (cfg.enable && config.services.tailscale.enable) {

@@ -10,7 +10,7 @@
   cfg = config.${namespace}.theme;
 in {
   options.${namespace}.theme = {
-    enable = lib.mkEnableOption "Enable theming";
+    enable = lib.mkEnableOption "theming";
   };
 
   config = mkIf cfg.enable {

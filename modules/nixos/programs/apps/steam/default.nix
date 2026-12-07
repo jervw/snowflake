@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.apps.steam;
 in {
   options.${namespace}.programs.apps.steam = {
-    enable = lib.mkEnableOption "Enable Steam";
+    enable = lib.mkEnableOption "Steam";
   };
 
   config = mkIf cfg.enable {

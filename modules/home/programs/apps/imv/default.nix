@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.apps.imv;
 in {
   options.${namespace}.programs.apps.imv = {
-    enable = lib.mkEnableOption "Enable imv";
+    enable = lib.mkEnableOption "imv";
   };
 
   config = mkIf cfg.enable {

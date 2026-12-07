@@ -27,7 +27,7 @@
   };
 in {
   options.${namespace}.services.syncthing = {
-    enable = mkEnableOption "Enable syncthing service";
+    enable = mkEnableOption "syncthing service";
     versioning = mkEnableOption "staggered versioning for all folders";
   };
 

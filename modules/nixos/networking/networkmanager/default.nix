@@ -7,7 +7,7 @@
   cfg = config.${namespace}.networking.networkmanager;
 in {
   options.${namespace}.networking.networkmanager = {
-    enable = lib.mkEnableOption "Enable NetworkManager";
+    enable = lib.mkEnableOption "NetworkManager";
   };
 
   config = lib.mkIf cfg.enable {

@@ -11,7 +11,7 @@
   cfg = config.${namespace}.suites.core;
 in {
   options.${namespace}.suites.core = {
-    enable = lib.mkEnableOption "core applications ";
+    enable = lib.mkEnableOption "core applications";
   };
 
   config = mkIf cfg.enable {

@@ -14,7 +14,7 @@
   cfg = config.${namespace}.programs.tools.gh;
 in {
   options.${namespace}.programs.tools.gh = {
-    enable = mkEnableOption "Enable GitHub CLI";
+    enable = mkEnableOption "GitHub CLI";
   };
 
   config = mkIf cfg.enable {

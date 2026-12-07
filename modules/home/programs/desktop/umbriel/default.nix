@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.desktop.umbriel;
 in {
   options.${namespace}.programs.desktop.umbriel = {
-    enable = lib.mkEnableOption "Enable Umbriel";
+    enable = lib.mkEnableOption "Umbriel";
   };
 
   imports = lib.snowfall.fs.get-non-default-nix-files ./.;

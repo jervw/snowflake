@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.starship;
 in {
   options.${namespace}.programs.tools.starship = {
-    enable = lib.mkEnableOption "Enable starship prompt";
+    enable = lib.mkEnableOption "starship prompt";
   };
 
   config = mkIf cfg.enable {

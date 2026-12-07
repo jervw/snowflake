@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.eza;
 in {
   options.${namespace}.programs.tools.eza = {
-    enable = lib.mkEnableOption "Enable eza";
+    enable = lib.mkEnableOption "eza";
   };
 
   config = mkIf cfg.enable {

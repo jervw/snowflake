@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.lazygit;
 in {
   options.${namespace}.programs.tools.lazygit = {
-    enable = lib.mkEnableOption "Enable lazygit";
+    enable = lib.mkEnableOption "lazygit";
   };
 
   config = mkIf cfg.enable {

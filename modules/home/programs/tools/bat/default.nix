@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.tools.bat;
 in {
   options.${namespace}.programs.tools.bat = {
-    enable = lib.mkEnableOption "Enable bat";
+    enable = lib.mkEnableOption "bat";
   };
 
   config = mkIf cfg.enable {

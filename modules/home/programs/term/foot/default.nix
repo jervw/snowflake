@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.term.foot;
 in {
   options.${namespace}.programs.term.foot = {
-    enable = lib.mkEnableOption "Enable foot";
+    enable = lib.mkEnableOption "foot";
   };
 
   config = mkIf cfg.enable {

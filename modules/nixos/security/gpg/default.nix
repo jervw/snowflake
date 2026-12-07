@@ -8,7 +8,7 @@
   cfg = config.${namespace}.security.gpg;
 in {
   options.${namespace}.security.gpg = {
-    enable = lib.mkEnableOption "Enable GNUPG agent";
+    enable = lib.mkEnableOption "GNUPG agent";
   };
 
   config = lib.mkIf cfg.enable {

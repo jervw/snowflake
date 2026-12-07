@@ -9,7 +9,7 @@
   cfg = config.${namespace}.services.dawarich;
 in {
   options.${namespace}.services.dawarich = {
-    enable = mkEnableOption "Enable Dawarich service";
+    enable = mkEnableOption "Dawarich service";
 
     host = mkOption {
       type = lib.types.str;

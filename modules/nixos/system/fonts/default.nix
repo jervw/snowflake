@@ -10,7 +10,7 @@
   cfg = config.${namespace}.system.fonts;
 in {
   options.${namespace}.system.fonts = {
-    enable = lib.mkEnableOption " manage fonts";
+    enable = lib.mkEnableOption "font management";
   };
 
   config = mkIf cfg.enable {

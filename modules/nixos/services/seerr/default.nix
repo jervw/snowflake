@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.seerr;
 in {
   options.${namespace}.services.seerr = {
-    enable = mkEnableOption "Enable Seerr service";
+    enable = mkEnableOption "Seerr service";
     host = mkOption {
       type = lib.types.str;
       default = "seerr.jervw.dev";

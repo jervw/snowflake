@@ -9,7 +9,7 @@
   cfg = config.${namespace}.programs.shells.nushell;
 in {
   options.${namespace}.programs.shells.nushell = {
-    enable = mkEnableOption "Enable Nushell shell";
+    enable = mkEnableOption "Nushell shell";
   };
 
   config = mkIf cfg.enable {

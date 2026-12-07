@@ -10,7 +10,7 @@
   cfg = config.${namespace}.system.locale;
 in {
   options.${namespace}.system.locale = {
-    enable = lib.mkEnableOption " manage locale settings";
+    enable = lib.mkEnableOption "locale settings";
   };
 
   config = mkIf cfg.enable {

@@ -26,7 +26,7 @@
   };
 in {
   options.${namespace}.services.glance = {
-    enable = mkEnableOption "Enable Glance service";
+    enable = mkEnableOption "Glance service";
     host = mkOption {
       type = lib.types.str;
       default = "home.jervw.dev";

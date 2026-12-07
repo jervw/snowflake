@@ -10,7 +10,7 @@
   cfg = config.${namespace}.programs.apps.obs;
 in {
   options.${namespace}.programs.apps.obs = {
-    enable = lib.mkEnableOption "Enable OBS";
+    enable = lib.mkEnableOption "OBS";
   };
 
   config = mkIf cfg.enable {

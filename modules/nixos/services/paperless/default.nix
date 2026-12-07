@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.paperless;
 in {
   options.${namespace}.services.paperless = {
-    enable = mkEnableOption "Enable Paperless-NGX service";
+    enable = mkEnableOption "Paperless-NGX service";
     host = mkOption {
       type = lib.types.str;
       default = "paperless.jervw.dev";

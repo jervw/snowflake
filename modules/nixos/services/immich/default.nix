@@ -8,7 +8,7 @@
   cfg = config.${namespace}.services.immich;
 in {
   options.${namespace}.services.immich = {
-    enable = mkEnableOption "Enable Immich service";
+    enable = mkEnableOption "Immich service";
     host = mkOption {
       type = lib.types.str;
       default = "media.jervw.dev";

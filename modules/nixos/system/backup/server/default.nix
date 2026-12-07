@@ -9,7 +9,7 @@
   cfg = config.${namespace}.system.backup.server;
 in {
   options.${namespace}.system.backup.server = {
-    enable = mkEnableOption "Enable Restic REST Server";
+    enable = mkEnableOption "Restic REST Server";
     dataDir = mkOption {
       type = types.str;
       default = "/mnt/extra/Backup";

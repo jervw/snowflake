@@ -9,7 +9,7 @@
   cfg = config.${namespace}.services.pocket-id;
 in {
   options.${namespace}.services.pocket-id = {
-    enable = mkEnableOption "Enable Pocket-ID service";
+    enable = mkEnableOption "Pocket-ID service";
     host = mkOption {
       type = lib.types.str;
       default = "id.jervw.dev";
