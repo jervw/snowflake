@@ -16,6 +16,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.umbriel.enable = true;
+    home.packages = [pkgs.${namespace}.perf-mode];
 
     xdg.portal = {
       # Home Manager points NIX_XDG_DESKTOP_PORTAL_DIR at the user profile, so the
