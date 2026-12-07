@@ -60,6 +60,7 @@ in {
           librewolf = mkDefault enabled;
           mpv = mkDefault enabled;
           obs = mkDefault enabled;
+          serein = mkDefault enabled;
           imv = mkDefault enabled;
           luciole = mkDefault enabled;
           zathura = mkDefault enabled;
