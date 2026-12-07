@@ -32,6 +32,9 @@ writeShellApplication {
     fi
 
     if [[ -z $window ]]; then
+      # Resurrecting can restore a layout with no terminal panes, which exits
+      # immediately. Without --force this only removes an exited session.
+      zellij delete-session "$session" >/dev/null 2>&1 || true
       exec zellij terminal -c "$session"
     fi
 
