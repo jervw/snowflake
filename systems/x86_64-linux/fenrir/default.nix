@@ -47,5 +47,12 @@ in {
     };
   };
 
+  programs.nh.clean = {
+    dates = "daily";
+    extraArgs = "--keep-since 1d --keep 2";
+  };
+
+  nix.settings.keep-outputs = false;
+
   system.stateVersion = "24.05";
 }
