@@ -21,6 +21,7 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/d9f50a19-3ac8-486e-85f1-b0d2f957db90";
     fsType = "btrfs";
+    options = ["compress=zstd" "noatime"];
   };
 
   boot.initrd.luks.devices."nixos".device = "/dev/disk/by-uuid/e66ae32a-507d-419b-993d-8fd6f30bfd83";
