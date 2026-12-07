@@ -73,7 +73,6 @@ in {
             "qt6ct"
             "rclone"
             "rpcs3"
-            "vesktop"
             "ZapZap"
             "ZenNotes"
             "zennotes"
