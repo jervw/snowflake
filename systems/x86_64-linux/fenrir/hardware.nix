@@ -18,18 +18,33 @@
   boot.kernelModules = ["kvm-intel"];
   boot.extraModulePackages = [];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/d9f50a19-3ac8-486e-85f1-b0d2f957db90";
-    fsType = "btrfs";
-    options = ["compress=zstd" "noatime"];
-  };
-
   boot.initrd.luks.devices."nixos".device = "/dev/disk/by-uuid/e66ae32a-507d-419b-993d-8fd6f30bfd83";
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/5F66-17ED";
-    fsType = "vfat";
-    options = ["fmask=0077" "dmask=0077"];
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/d9f50a19-3ac8-486e-85f1-b0d2f957db90";
+      fsType = "btrfs";
+      options = ["subvol=@root" "compress=zstd" "noatime"];
+    };
+
+    "/nix" = {
+      device = "/dev/disk/by-uuid/d9f50a19-3ac8-486e-85f1-b0d2f957db90";
+      fsType = "btrfs";
+      options = ["subvol=@nix" "compress=zstd" "noatime"];
+    };
+
+    "/persist" = {
+      device = "/dev/disk/by-uuid/d9f50a19-3ac8-486e-85f1-b0d2f957db90";
+      fsType = "btrfs";
+      options = ["subvol=@persist" "compress=zstd" "noatime"];
+      neededForBoot = true;
+    };
+
+    "/boot" = {
+      device = "/dev/disk/by-uuid/5F66-17ED";
+      fsType = "vfat";
+      options = ["fmask=0077" "dmask=0077"];
+    };
   };
 
   swapDevices = [

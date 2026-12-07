@@ -35,14 +35,23 @@ in {
       backup = {
         enable = true;
         paths = [
-          "/home"
-          "/var/lib"
+          "/persist/etc"
+          "/persist/home"
+          "/persist/password"
+          "/persist/var/lib/bluetooth"
+          "/persist/var/lib/nixos"
+          "/persist/var/lib/tailscale"
         ];
       };
       boot = {
         enable = true;
         plymouth = true;
         silentBoot = true;
+      };
+      impermanence = {
+        enable = true;
+        rootSubvolume = "@root";
+        keepOldRootsDays = 7;
       };
     };
   };
