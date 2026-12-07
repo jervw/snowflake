@@ -9,7 +9,6 @@
 
   cfg = config.${namespace}.programs.desktop.greetd;
   user = config.${namespace}.user.name;
-  greeter = config.services.greetd.settings.default_session.user;
 in {
   options.${namespace}.programs.desktop.greetd = {
     enable = lib.mkEnableOption "Enable greetd with Noctalia Greeter";
@@ -37,20 +36,5 @@ in {
 
     # Unlock the keyring with the login password
     security.pam.services.greetd.enableGnomeKeyring = config.services.gnome.gnome-keyring.enable;
-
-    # Synced appearance, wallpapers and the remembered session, plus the
-    # AccountsService avatar shown in the user list
-    environment.persistence."/persist".directories = mkIf config.${namespace}.system.impermanence.enable [
-      {
-        directory = "/var/lib/noctalia-greeter";
-        user = greeter;
-        inherit (config.users.users.${greeter}) group;
-        mode = "0750";
-      }
-      {
-        directory = "/var/lib/AccountsService";
-        mode = "0775";
-      }
-    ];
   };
 }

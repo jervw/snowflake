@@ -5,9 +5,10 @@
   namespace,
   ...
 }: let
-  inherit (lib) mkIf mkEnableOption forEach;
+  inherit (lib) mkIf mkEnableOption forEach optionals;
   inherit (config.${namespace}) user;
   cfg = config.${namespace}.system.impermanence;
+  greeter = config.services.greetd.settings.default_session.user;
 
   mkDirs = prefix: dirs: forEach dirs (x: "${prefix}${x}");
 in {
@@ -32,7 +33,19 @@ in {
         ]
         ++ mkDirs "/etc/" ["NetworkManager" "nix" "ssh"]
         ++ mkDirs "/var/lib/" ["bluetooth" "docker" "libvirt" "nixos" "pipewire" "tailscale"]
-        ++ mkDirs "/var/lib/systemd/" ["coredump" "timers"];
+        ++ mkDirs "/var/lib/systemd/" ["coredump" "timers"]
+        ++ optionals config.services.greetd.enable [
+          {
+            directory = "/var/lib/noctalia-greeter";
+            user = greeter;
+            inherit (config.users.users.${greeter}) group;
+            mode = "0750";
+          }
+          {
+            directory = "/var/lib/AccountsService";
+            mode = "0775";
+          }
+        ];
       files = ["/etc/machine-id"];
 
       users.${user.name} = {
