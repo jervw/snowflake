@@ -16,7 +16,7 @@ in {
   config = mkIf cfg.enable {
     programs.mpv = {
       enable = true;
-      defaultProfiles = ["gpu-hq"];
+      defaultProfiles = ["high-quality"];
       bindings = {
         "ALT+k" = "add sub-scale +0.1";
         "ALT+j" = "add sub-scale -0.1";
