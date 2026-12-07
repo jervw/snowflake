@@ -36,7 +36,7 @@ in {
       enable = true;
       # GUI listens on 127.0.0.1:8384; use `ssh -L 8384:localhost:8384 <host>` for remote access.
       guiCredentials = {
-        username = "jervw";
+        username = config.${namespace}.user.name;
         passwordFile = config.age.secrets.syncthing.path;
       };
       settings = {

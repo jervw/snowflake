@@ -10,6 +10,9 @@
   cfg = config.${namespace}.services.bookorbit;
   containerUid = config.users.users.containers.uid;
   secretFile = "/var/lib/bookorbit/bookorbit.env";
+
+  staticIp = config.${namespace}.networking.static-ip;
+  lanAddress = builtins.head (lib.splitString "/" (builtins.head (lib.toList staticIp.ip)));
 in {
   # TODO: Migrate from Quadlet containers to the upstream services.bookorbit NixOS module
   options.${namespace}.services.bookorbit = {
@@ -63,7 +66,7 @@ in {
 
     networking.firewall.interfaces = {
       br-bookorbit.allowedUDPPorts = [53];
-      enp4s0.allowedTCPPorts = [cfg.port];
+      ${staticIp.adapter}.allowedTCPPorts = [cfg.port];
     };
 
     system.activationScripts.bookorbit-secrets = {
@@ -168,7 +171,7 @@ in {
             addGroups = ["keep-groups"];
             publishPorts = [
               "127.0.0.1:${toString cfg.port}:3000/tcp"
-              "10.0.0.3:${toString cfg.port}:3000/tcp"
+              "${lanAddress}:${toString cfg.port}:3000/tcp"
             ];
             environmentFiles = [secretFile];
             environments = {

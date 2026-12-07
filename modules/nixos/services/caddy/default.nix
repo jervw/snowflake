@@ -27,7 +27,7 @@ in {
           }
         }
         (tinyauth) {
-          forward_auth http://127.0.0.1:3333 {
+          forward_auth http://127.0.0.1:${toString config.${namespace}.services.tinyauth.port} {
             uri /api/auth/caddy
 
             copy_headers Remote-User Remote-Groups Remote-Name Remote-Email

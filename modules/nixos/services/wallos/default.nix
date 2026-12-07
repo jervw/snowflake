@@ -46,7 +46,7 @@ in {
         containerConfig = {
           image = "docker.io/bellamy/wallos:latest";
           publishPorts = ["127.0.0.1:${toString cfg.port}:80/tcp"];
-          environments.TZ = "Europe/Helsinki";
+          environments.TZ = config.time.timeZone;
           volumes = [
             "${volumes.wallos-db.ref}:/var/www/html/db"
             "${volumes.wallos-logos.ref}:/var/www/html/images/uploads/logos"

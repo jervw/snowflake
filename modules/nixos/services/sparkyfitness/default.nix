@@ -119,7 +119,7 @@ in {
             networkAliases = ["sparkyfitness-server"];
             environmentFiles = [envFile];
             environments = {
-              TZ = "Europe/Helsinki";
+              TZ = config.time.timeZone;
               NODE_ENV = "production";
               SPARKY_FITNESS_LOG_LEVEL = "ERROR";
               SPARKY_FITNESS_DB_HOST = "sparkyfitness-db";

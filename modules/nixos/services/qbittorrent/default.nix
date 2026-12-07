@@ -120,7 +120,7 @@ in {
               WEBUI_PORT = toString cfg.webPort;
               PUID = "1000";
               PGID = "1000";
-              TZ = "Europe/Helsinki";
+              TZ = config.time.timeZone;
             };
             volumes = [
               "${volumes.qbittorrent-config.ref}:/config"
