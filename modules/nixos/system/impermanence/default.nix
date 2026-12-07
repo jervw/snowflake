@@ -102,6 +102,7 @@ in {
             "direnv"
             "osu"
             "millennium"
+            "serein-development"
             "fish"
             "umu"
             "voxtype"
