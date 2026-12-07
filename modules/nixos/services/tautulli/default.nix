@@ -22,7 +22,10 @@ in {
 
   config = mkIf cfg.enable {
     services = {
-      tautulli.enable = true;
+      tautulli = {
+        enable = true;
+        inherit (cfg) port;
+      };
       caddy.virtualHosts."${cfg.host}".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString cfg.port}
         import cloudflare
