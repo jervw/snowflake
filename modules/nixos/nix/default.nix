@@ -51,6 +51,8 @@ in {
         keep-going = true;
         keep-outputs = true;
         auto-optimise-store = true;
+        min-free = 8 * 1024 * 1024 * 1024;
+        max-free = 20 * 1024 * 1024 * 1024;
         allowed-users = ["@wheel"];
         trusted-users = ["root" "@wheel"];
         accept-flake-config = true;
