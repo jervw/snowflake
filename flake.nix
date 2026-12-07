@@ -1,13 +1,21 @@
 {
   inputs = {
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
     inshellah.url = "github:manic-systems/inshellah";
     nix-gaming.url = "github:fufexan/nix-gaming";
     noctalia.url = "github:noctalia-dev/noctalia-shell";
     luciole.url = "github:noctalia-dev/luciole/cachix";
-    celler.url = "github:celler-cache/celler/v1.0.0-rc.1";
+
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    celler = {
+      url = "github:celler-cache/celler/v1.0.0-rc.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     agenix = {
       url = "github:ryantm/agenix";
