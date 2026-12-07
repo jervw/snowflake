@@ -170,6 +170,27 @@
         "type": "github"
       }
     },
+    "flake-parts_3": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "serein",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788450739,
+        "narHash": "sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "31729ca8cbdb4fa927b34e5f4353e6a83f39e993",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -686,6 +707,22 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "noctalia": {
       "inputs": {
         "nixpkgs": "nixpkgs_4"
@@ -758,9 +795,30 @@
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
         "quadlet-nix": "quadlet-nix",
+        "serein": "serein",
         "snowfall-lib": "snowfall-lib",
         "treefmt-nix": "treefmt-nix_3",
         "umbriel": "umbriel"
+      }
+    },
+    "serein": {
+      "inputs": {
+        "flake-parts": "flake-parts_3",
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1796425203,
+        "narHash": "sha256-IwJtqdDJK5sJtSrPqZcJgs55yAifmOcQvFs9AKufS08=",
+        "owner": "ViceVerse-cz",
+        "repo": "Serein",
+        "rev": "76df5f69692c3c484b76cf9b3e18ccaeeaddf4c3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ViceVerse-cz",
+        "ref": "v1.0.0-nightly.20261205.116",
+        "repo": "Serein",
+        "type": "github"
       }
     },
     "snowfall-lib": {
