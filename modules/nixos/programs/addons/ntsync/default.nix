@@ -27,7 +27,7 @@ in {
     assertions = [
       {
         assertion = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.14";
-        message = "Option `${namespace}.programs.ntsync.enable` requires Linux 6.14+.";
+        message = "Option `${namespace}.programs.addons.ntsync.enable` requires Linux 6.14+.";
       }
     ];
   };
