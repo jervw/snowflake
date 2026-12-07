@@ -75,6 +75,7 @@ in {
             "fcitx5"
             "feishin"
             "gh"
+            "github-copilot"
             "heroic"
             "librewolf"
             "mitos/spelling"
