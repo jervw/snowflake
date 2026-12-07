@@ -68,7 +68,6 @@ in {
       age.secrets.beszel-hub-key.file = "${inputs.self}/secrets/beszel-hub-key.age";
 
       systemd.services.beszel-hub = {
-        after = ["agenix.service"];
         serviceConfig = {
           LoadCredential = "id_ed25519:${config.age.secrets.beszel-hub-key.path}";
           ExecStartPre = mkBefore [
@@ -107,8 +106,6 @@ in {
         owner = "beszel-agent";
         group = "beszel-agent";
       };
-
-      systemd.services.beszel-agent.after = ["agenix.service"];
 
       # Hub on Thor connects to agents over the tailnet.
       networking.firewall.interfaces = mkIf config.services.tailscale.enable {

@@ -47,11 +47,6 @@ in {
       ${config.services.tailscale.interfaceName} = {allowedTCPPorts = [443];};
     };
 
-    systemd.services.caddy = {
-      after = ["agenix.service"];
-      serviceConfig = {
-        EnvironmentFile = config.age.secrets.cloudflare.path;
-      };
-    };
+    systemd.services.caddy.serviceConfig.EnvironmentFile = config.age.secrets.cloudflare.path;
   };
 }
