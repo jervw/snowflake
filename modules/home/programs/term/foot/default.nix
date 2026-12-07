@@ -24,7 +24,6 @@ in {
       settings = {
         main = {
           term = "foot";
-          # Match ghostty's defaults: embedded JetBrains Mono at 12pt, 2x2 padding.
           font = "JetBrainsMono Nerd Font:size=12";
           pad = "2x2";
           selection-target = "clipboard";
