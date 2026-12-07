@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  host,
   namespace,
   ...
 }: let
@@ -17,6 +18,8 @@ in {
 
   config = mkMerge [
     (mkIf cfg.zfs {
+      networking.hostId = builtins.substring 0 8 (builtins.hashString "md5" host);
+
       boot = {
         supportedFilesystems = {
           zfs = mkDefault true;
