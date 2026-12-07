@@ -49,7 +49,7 @@ in {
       enableMcpIntegration = true;
       # Claude Code writes to settings.json, e.g. when changing the model with /model.
       mutableSettings = true;
-      context = ../AGENTS.md;
+      context = ./AGENTS.md;
       inherit configDir;
       settings = {
         model = "opus";

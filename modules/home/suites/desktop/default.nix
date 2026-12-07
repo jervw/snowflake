@@ -65,10 +65,6 @@ in {
           zathura = mkDefault enabled;
         };
 
-        tools = {
-          claude-code = enabled;
-        };
-
         term = {
           foot = mkDefault enabled;
         };

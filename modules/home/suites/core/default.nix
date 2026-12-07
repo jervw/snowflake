@@ -44,6 +44,7 @@ in {
           nix-your-shell = mkDefault enabled;
           yazi = mkDefault enabled;
           bat = mkDefault enabled;
+          claude-code = mkDefault enabled;
           eza = mkDefault enabled;
           git = mkDefault enabled;
           starship = mkDefault enabled;

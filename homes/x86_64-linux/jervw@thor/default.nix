@@ -15,11 +15,8 @@ in {
       };
     };
 
-    programs.tools = {
-      claude-code = enabled;
-      # Headless, so no ZenNotes desktop app to talk to.
-      mcp.zennotes = false;
-    };
+    # Headless, so no ZenNotes desktop app to talk to.
+    programs.tools.mcp.zennotes = false;
 
     system = {
       xdg = enabled;
