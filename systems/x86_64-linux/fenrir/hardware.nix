@@ -48,8 +48,13 @@
   };
 
   swapDevices = [
-    {device = "/dev/disk/by-uuid/d4e591f3-ea8d-44b6-9bdb-ddebacee2817";}
+    {
+      device = "/dev/disk/by-partuuid/b83aca23-047b-481d-a12f-61d25c378416";
+      randomEncryption.enable = true;
+    }
   ];
+
+  zramSwap.enable = true;
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's
