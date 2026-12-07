@@ -6,7 +6,7 @@
   pkgs,
   ...
 }: let
-  inherit (lib) mkForce;
+  inherit (lib) mkDefault mkForce;
   inherit (config.${namespace}) user;
 in {
   config = {
@@ -27,7 +27,7 @@ in {
         flake = "/home/${user.name}/.dots";
         clean = {
           enable = true;
-          extraArgs = "--keep-since 1d --keep 3";
+          extraArgs = mkDefault "--keep-since 1d --keep 3";
         };
       };
       nix-index-database.comma.enable = true;
@@ -49,7 +49,7 @@ in {
         extra-experimental-features = ["flakes" "nix-command"];
         warn-dirty = false;
         keep-going = true;
-        keep-outputs = true;
+        keep-outputs = mkDefault true;
         auto-optimise-store = true;
         min-free = 8 * 1024 * 1024 * 1024;
         max-free = 20 * 1024 * 1024 * 1024;
