@@ -18,21 +18,13 @@ in {
       # Markdown
       marksman
 
-      # Rust
-      cargo
-      clippy
-      rustc
-      rustfmt
-
       # Go
       delve
-      go
       golangci-lint
       golangci-lint-langserver
       gopls
 
       # Zig
-      zig
       zls
     ];
 
