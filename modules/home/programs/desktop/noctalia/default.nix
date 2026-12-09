@@ -14,5 +14,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.noctalia.enable = true;
+
+    systemd.user.tmpfiles.rules = ["r %S/noctalia/settings.toml"];
   };
 }
