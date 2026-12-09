@@ -41,6 +41,7 @@ in {
         tautulli = mkDefault enabled;
         tinyauth = mkDefault enabled;
         wallos = mkDefault enabled;
+        zennotes = mkDefault enabled;
       };
     };
   };

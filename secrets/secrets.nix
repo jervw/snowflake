@@ -30,4 +30,5 @@ in {
   "dawarich-env.age".publicKeys = users ++ systems;
   "syncthing.age".publicKeys = users ++ systems;
   "sparkyfitness-env.age".publicKeys = users ++ [thor];
+  "zennotes-auth-token.age".publicKeys = users ++ [thor];
 }
