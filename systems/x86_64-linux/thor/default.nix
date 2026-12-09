@@ -61,6 +61,7 @@ in {
           "/mnt/storage/Diat"
           "/mnt/storage/Immich-Library"
           "/mnt/storage/NAS"
+          "/mnt/storage/ZenNotes"
         ];
         # Regenerable by Immich
         exclude = [
