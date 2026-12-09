@@ -31,4 +31,6 @@ in {
   "syncthing.age".publicKeys = users ++ systems;
   "sparkyfitness-env.age".publicKeys = users ++ [thor];
   "zennotes-auth-token.age".publicKeys = users ++ [thor];
+  "zennotes-mcp-claude.age".publicKeys = users;
+  "cloudflared-zennotes.age".publicKeys = users ++ [thor];
 }

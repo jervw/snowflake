@@ -41,9 +41,18 @@ in {
       hardening = enabled;
     };
 
-    services.beszel.agent.extraFilesystems = {
-      "/mnt/extra" = "Extra";
-      "/mnt/storage" = "Storage";
+    services = {
+      beszel.agent.extraFilesystems = {
+        "/mnt/extra" = "Extra";
+        "/mnt/storage" = "Storage";
+      };
+      zennotes.mcp = {
+        credentials.claude = {
+          tokenSha256 = "5d8be6711da249e12322cdcb9c9e73bec97ab3e64a35b4cd91a006962d746a2a";
+          access = "write";
+        };
+        tunnel.id = "16a963f1-ac5d-461f-a08f-11dffbb8e110";
+      };
     };
 
     suites = {
