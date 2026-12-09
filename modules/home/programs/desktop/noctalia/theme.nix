@@ -15,7 +15,7 @@ in {
 
       templates = {
         builtin_ids = ["btop" "foot" "gtk3" "gtk4" "luciole" "niri" "qt" "umbriel"];
-        community_ids = ["claude-code" "pywalfox" "discord" "heroiclauncher" "prismlauncher" "steam" "obs" "zathura" "zellij" "papirus-icons" "bat" "yazi"];
+        community_ids = ["claude-code" "pywalfox" "serein" "heroiclauncher" "prismlauncher" "steam" "obs" "zathura" "zellij" "papirus-icons" "bat" "yazi"];
         user.mitos = mkIf config.programs.mitos.enable {
           input_path = "${./templates/mitos/mitos.toml}";
           output_path = "${config.xdg.configHome}/mitos/themes/noctalia.toml";

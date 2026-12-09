@@ -55,7 +55,6 @@ in {
           noctalia = mkDefault enabled;
         };
         apps = {
-          discord = mkDefault enabled;
           librewolf = mkDefault enabled;
           mpv = mkDefault enabled;
           obs = mkDefault enabled;

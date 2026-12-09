@@ -21,11 +21,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixcord = {
-      url = "github:FlameFlag/nixcord";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     serein.url = "github:ViceVerse-cz/Serein/v1.0.0-nightly.20261205.116";
 
     home-manager = {
@@ -107,7 +102,6 @@
       homes.modules = with inputs; [
         agenix.homeManagerModules.default
         luciole.homeModules.default
-        nixcord.homeModules.nixcord
         umbriel.homeModules.default
       ];
 
