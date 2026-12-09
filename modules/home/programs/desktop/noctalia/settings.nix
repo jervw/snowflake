@@ -20,6 +20,14 @@ in {
       control_center = {
         show_shortcut_labels = false;
         width = 800;
+        shortcuts = map (type: {inherit type;}) [
+          "wifi"
+          "bluetooth"
+          "caffeine"
+          "nightlight"
+          "noctalia/wallhaven:shortcut"
+          "power_profile"
+        ];
       };
 
       dock = {
