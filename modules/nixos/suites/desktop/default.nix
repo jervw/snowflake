@@ -39,10 +39,7 @@ in {
     programs.dconf.enable = true;
     programs.gnupg.agent.pinentryPackage = pkgs.pinentry-gnome3;
 
-    hardware.graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
+    hardware.graphics.enable = true;
 
     services = {
       gvfs = mkDefault enabled;
