@@ -4,6 +4,7 @@
 {
   config,
   lib,
+  pkgs,
   inputs,
   modulesPath,
   ...
@@ -17,6 +18,16 @@
   boot.initrd.kernelModules = [];
   boot.kernelModules = ["kvm-intel"];
   boot.extraModulePackages = [];
+
+  hardware.apple-t2.firmware.enable = true;
+
+  # Keeps the macOS recovery image out of GC, so rebuilding the firmware
+  # after a flake update does not download it from Apple again.
+  system.extraDependencies = [
+    (pkgs.callPackage "${inputs.nixos-hardware}/apple/t2/pkgs/brcm-firmware" {
+      inherit (config.hardware.apple-t2.firmware) version;
+    }).src
+  ];
 
   boot.initrd.luks.devices."nixos".device = "/dev/disk/by-uuid/e66ae32a-507d-419b-993d-8fd6f30bfd83";
 
