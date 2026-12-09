@@ -145,6 +145,7 @@ in {
           ++ mkDirs ".local/share/" [
             "Anki2"
             "atuin"
+            "com.edde746.plezy"
             "PrismLauncher"
             "faugus-launcher"
             "mitos"

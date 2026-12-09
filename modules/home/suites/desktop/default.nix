@@ -28,6 +28,7 @@ in {
         qbittorrent-enhanced
         onlyoffice-desktopeditors
         fontpreview
+        plezy
         protonmail-desktop
         zapzap
         zennotes-desktop
