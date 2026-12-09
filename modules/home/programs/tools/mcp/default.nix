@@ -45,7 +45,7 @@ in {
           internal = true;
         };
     }
-    // genAttrs (attrNames servers) (name: mkEnableOption "${name} MCP server" // {default = true;});
+    // genAttrs (attrNames servers) (name: mkEnableOption "${name} MCP server" // {default = name != "zennotes";});
 
   config = mkIf cfg.enable {
     programs.mcp = {

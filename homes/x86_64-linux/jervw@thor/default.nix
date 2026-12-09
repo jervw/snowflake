@@ -15,9 +15,6 @@ in {
       };
     };
 
-    # Headless, so no ZenNotes desktop app to talk to.
-    programs.tools.mcp.zennotes = false;
-
     system = {
       xdg = enabled;
     };
