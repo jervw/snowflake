@@ -63,6 +63,11 @@
       url = "github:mitos-editor/mitos/v0.2.1";
       flake = false;
     };
+
+    znserver = {
+      url = "github:ZenNotes/znserver/v2.98.0";
+      flake = false;
+    };
   };
 
   outputs = inputs:

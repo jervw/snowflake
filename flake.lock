@@ -798,7 +798,8 @@
         "serein": "serein",
         "snowfall-lib": "snowfall-lib",
         "treefmt-nix": "treefmt-nix_3",
-        "umbriel": "umbriel"
+        "umbriel": "umbriel",
+        "znserver": "znserver"
       }
     },
     "serein": {
@@ -964,6 +965,23 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
+      }
+    },
+    "znserver": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796669520,
+        "narHash": "sha256-fgUCHlS6WNx3PCE/k/Sx6PuhgbABY9OmgQWf3loPdkY=",
+        "owner": "ZenNotes",
+        "repo": "znserver",
+        "rev": "287d965fca2ce5510cdd1231571997e808abaa22",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ZenNotes",
+        "ref": "v2.98.0",
+        "repo": "znserver",
         "type": "github"
       }
     }
