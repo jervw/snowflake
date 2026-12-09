@@ -63,5 +63,10 @@ in {
 
   nix.settings.keep-outputs = false;
 
+  services = {
+    journald.settings.Journal.SystemMaxUse = "200M";
+    speechd.enable = false;
+  };
+
   system.stateVersion = "24.05";
 }
