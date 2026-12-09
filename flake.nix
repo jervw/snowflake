@@ -4,7 +4,6 @@
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
     inshellah.url = "github:manic-systems/inshellah";
     nix-gaming.url = "github:fufexan/nix-gaming";
-    noctalia.url = "github:noctalia-dev/noctalia-shell";
     luciole.url = "github:noctalia-dev/luciole/cachix";
 
     nixos-hardware = {
@@ -107,7 +106,6 @@
 
       homes.modules = with inputs; [
         agenix.homeManagerModules.default
-        noctalia.homeModules.default
         luciole.homeModules.default
         nixcord.homeModules.nixcord
         umbriel.homeModules.default
