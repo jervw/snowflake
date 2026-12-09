@@ -16,7 +16,6 @@ in {
         ++ [
           "harveywuk/airpods"
           "noctalia/screen_recorder"
-          "knyrps/nix-search"
           "riversyx/noctaproton-vpn"
           "noctalia/wallhaven"
           "noctalia/umbriel-companion"

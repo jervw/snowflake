@@ -31,7 +31,6 @@ in {
         protonmail-desktop
         zapzap
         zennotes-desktop
-        nix-search-tv
         proton-vpn-cli
 
         # Wayland stuff
