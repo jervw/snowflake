@@ -12,8 +12,8 @@ in {
   config = mkIf cfg.enable {
     programs.noctalia.settings = {
       bar.default = {
-        margin_edge = 5;
-        margin_ends = 14;
+        margin_edge = 4;
+        margin_ends = 16;
         thickness = 36;
         concave_edge_corners = false;
         background_opacity = 0.84;

@@ -38,7 +38,10 @@ in
           cursor.follows_focus = true;
         };
 
-        layout.extent_presets = [0.333 0.5 0.667];
+        layout = {
+          gap = 16;
+          extent_presets = [0.333 0.5 0.667];
+        };
       }
       // optionalAttrs (monitors != {}) {
         output = lib.${namespace}.monitors.toUmbriel monitors;
