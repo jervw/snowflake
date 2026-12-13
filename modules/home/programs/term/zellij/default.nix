@@ -25,6 +25,20 @@ in {
   };
 
   config = mkIf cfg.enable {
+    # The zellij server ignores SIGTERM once any pane has exited (signal-hook
+    # handler left installed by handle_command_exit), so logout waits for the
+    # 90s stop timeout. It does not handle SIGHUP.
+    xdg.configFile =
+      lib.genAttrs [
+        "systemd/user/app-niri-zellij-.scope.d/sighup.conf"
+        "systemd/user/app-niri-zellij\\x2dmain-.scope.d/sighup.conf"
+      ] (_: {
+        text = ''
+          [Scope]
+          SendSIGHUP=yes
+        '';
+      });
+
     programs.zellij = {
       enable = true;
       # TODO: Explore pkgs.zellijPlugins
