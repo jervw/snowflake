@@ -680,16 +680,16 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796425203,
-        "narHash": "sha256-IwJtqdDJK5sJtSrPqZcJgs55yAifmOcQvFs9AKufS08=",
+        "lastModified": 1797182758,
+        "narHash": "sha256-9D1lAkiPLgc23G+uT8SxZvGiIc5geuo2wvJ8oZ2OXaU=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "76df5f69692c3c484b76cf9b3e18ccaeeaddf4c3",
+        "rev": "563203dace98c93a2b40d7d2c0ad9c847e4c191a",
         "type": "github"
       },
       "original": {
         "owner": "ViceVerse-cz",
-        "ref": "v1.0.0-nightly.20261205.116",
+        "ref": "v1.0.0-nightly.20261213.129",
         "repo": "Serein",
         "type": "github"
       }

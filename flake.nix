@@ -21,7 +21,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    serein.url = "github:ViceVerse-cz/Serein/v1.0.0-nightly.20261205.116";
+    serein.url = "github:ViceVerse-cz/Serein/v1.0.0-nightly.20261213.129";
 
     home-manager = {
       url = "github:nix-community/home-manager";
