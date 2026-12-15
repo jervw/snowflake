@@ -32,13 +32,13 @@ in {
           breadcrumb.enable = true;
           bufferline.show = "multiple";
           command-line.show = "auto";
-          diff.engine = "auto";
           gutters.line-numbers.min-width = 1;
           indent-guides.render = true;
           indent.smart-tab.enable = false;
           inline-completion.auto-trigger = false;
           lsp.code-lenses.enable = false;
           rainbow-brackets.enable = true;
+          scroll.smooth = true;
 
           cursor.shape = {
             insert = "bar";
@@ -65,7 +65,7 @@ in {
           };
           statusline = {
             mode.color = true;
-            right = ["diagnostics" "code-action-hint" "selections" "register" "search-position" "position" "file-encoding"];
+            right = ["diagnostics" "code-action-hint" "selections" "register" "search-position" "spinner" "position" "file-encoding"];
           };
           whitespace.characters = {
             newline = "⏎";

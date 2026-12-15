@@ -54,7 +54,7 @@
     };
 
     mitos = {
-      url = "github:mitos-editor/mitos/v0.2.1";
+      url = "github:mitos-editor/mitos/v0.3.0";
       flake = false;
     };
 

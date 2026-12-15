@@ -27,6 +27,10 @@
 "comment.line.documentation" = { fg = "onSurfaceVariant", modifiers = ["italic"] }
 "comment.block.documentation" = { fg = "onSurfaceVariant", modifiers = ["italic"] }
 "comment.unused" = { fg = "outlineVariant", modifiers = ["italic"] }
+"comment.error" = { fg = "red", modifiers = ["bold"] }
+"comment.warning" = { fg = "yellow", modifiers = ["bold"] }
+"comment.info" = { fg = "blue", modifiers = ["bold"] }
+"comment.hint" = { fg = "cyan", modifiers = ["bold"] }
 
 "variable" = "onSurface"
 "variable.mutable" = { fg = "onSurface", underline = { style = "line" } }
@@ -34,8 +38,10 @@
 "variable.builtin.mutable" = { fg = "red", modifiers = ["italic"], underline = { style = "line" } }
 "variable.parameter" = { fg = "onSurface", modifiers = ["italic"] }
 "variable.parameter.mutable" = { fg = "onSurface", modifiers = ["italic"], underline = { style = "line" } }
+"variable.readonly" = "yellow"
 "variable.other.member" = "secondary"
 "variable.other.member.private" = { fg = "secondary", modifiers = ["italic"] }
+"variable.other.member.readonly" = "yellow"
 
 "label" = "primary"
 
@@ -124,6 +130,9 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.bufferline" = { fg = "onSurfaceVariant", bg = "surfaceContainerLow" }
 "ui.bufferline.active" = { fg = "onSurface", bg = "surfaceContainerHigh", modifiers = ["bold"] }
 "ui.bufferline.background" = { bg = "surfaceContainerLowest" }
+"ui.bufferline.separator" = "outlineVariant"
+
+"ui.breadcrumb.separator" = "outlineVariant"
 
 "ui.popup" = { fg = "onSurface", bg = "surfaceContainerLow" }
 "ui.popup.info" = { fg = "onSurface" }
@@ -131,6 +140,7 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.picker.header" = { fg = "primary", modifiers = ["bold"] }
 "ui.picker.header.column" = "onSurfaceVariant"
 "ui.picker.header.column.active" = { fg = "primary", modifiers = ["bold"], underline = { style = "line" } }
+"ui.picker.match" = { fg = "primary", modifiers = ["bold"] }
 "ui.window" = "outlineVariant"
 "ui.help" = { fg = "onSurface", bg = "surfaceContainerLow" }
 
@@ -140,6 +150,9 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.text.info" = "onSurfaceVariant"
 "ui.text.directory" = "primary"
 "ui.text.symlink" = { fg = "tertiary", modifiers = ["italic"] }
+"ui.link" = { modifiers = ["underlined"] }
+"ui.welcome.heading" = { fg = "primary", modifiers = ["bold"] }
+"ui.welcome.command" = "tertiary"
 
 "ui.virtual.ruler" = { bg = "surfaceContainerLow", fg = "outlineVariant" }
 "ui.virtual.whitespace" = "outlineVariant"
@@ -165,19 +178,20 @@ rainbow = ["blue", "magenta", "cyan", "yellow", "green", "red"]
 "ui.selection.primary" = { bg = "surfaceVariant" }
 "ui.highlight" = { bg = "surfaceContainerHigh" }
 "ui.highlight.frameline" = { bg = "tertiaryContainer" }
+"ui.highlight.symbol" = { bg = "surfaceContainer" }
 "ui.cursorline.primary" = { bg = "surfaceContainerLow" }
 "ui.cursorline.secondary" = { bg = "surfaceContainerLowest" }
 "ui.cursorcolumn.primary" = { bg = "surfaceContainerLow" }
 "ui.cursorcolumn.secondary" = { bg = "surfaceContainerLowest" }
 
 "warning" = "yellow"
-"warning.diagnostic.inline" = { fg = "yellow", modifiers = ["italic"] }
+"ui.diagnostic.inline.warning" = { fg = "yellow", modifiers = ["italic"] }
 "error" = "red"
-"error.diagnostic.inline" = { fg = "red", modifiers = ["italic"] }
+"ui.diagnostic.inline.error" = { fg = "red", modifiers = ["italic"] }
 "info" = "blue"
-"info.diagnostic.inline" = { fg = "blue", modifiers = ["italic"] }
+"ui.diagnostic.inline.info" = { fg = "blue", modifiers = ["italic"] }
 "hint" = "cyan"
-"hint.diagnostic.inline" = { fg = "cyan", modifiers = ["italic"] }
+"ui.diagnostic.inline.hint" = { fg = "cyan", modifiers = ["italic"] }
 
 "diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
 "diagnostic.info" = { underline = { color = "blue", style = "curl" } }

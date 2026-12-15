@@ -27,7 +27,7 @@ in
     __structuredAttrs = true;
     strictDeps = true;
 
-    cargoHash = "sha256-iLU+zt9gQXAp5uO/9/dCfE9FtiuAhIdrUgJguZYee7g=";
+    cargoHash = "sha256-wy7K7q+kiMBJlQu7oM61MEms+xI+w/Ef3g6G/iCfl+Q=";
 
     nativeBuildInputs = [
       installShellFiles
@@ -38,8 +38,6 @@ in
     doCheck = false;
 
     env = {
-      # build.rs otherwise fetches and compiles grammars, which fails in the sandbox.
-      MITOS_DISABLE_AUTO_GRAMMAR_BUILD = "1";
       MITOS_DEFAULT_RUNTIME = "${runtime}";
       MITOS_NIX_BUILD_REV = src.rev;
     };
