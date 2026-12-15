@@ -96,7 +96,6 @@
         quadlet-nix.nixosModules.quadlet
         nix-gaming.nixosModules.pipewireLowLatency
         nix-gaming.nixosModules.platformOptimizations
-        umbriel.nixosModules.default
       ];
 
       homes.modules = with inputs; [

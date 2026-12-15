@@ -2,7 +2,6 @@
   lib,
   namespace,
   config,
-  inputs,
   pkgs,
   ...
 }: let
@@ -15,15 +14,16 @@ in {
   imports = lib.snowfall.fs.get-non-default-nix-files ./.;
 
   config = lib.mkIf cfg.enable {
-    programs.umbriel.enable = true;
+    programs.umbriel = {
+      enable = true;
+      package = pkgs.umbriel;
+    };
     home.packages = [pkgs.${namespace}.perf-mode];
 
     xdg.portal = {
       # Home Manager points NIX_XDG_DESKTOP_PORTAL_DIR at the user profile, so the
       # system-wide portal installed by the NixOS module is not discovered.
-      extraPortals = [
-        inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel
-      ];
+      extraPortals = [pkgs.xdg-desktop-portal-umbriel];
 
       # ~/.config/xdg-desktop-portal/portals.conf would otherwise take precedence
       # over the packaged umbriel-portals.conf. Only used when XDG_CURRENT_DESKTOP=umbriel.
