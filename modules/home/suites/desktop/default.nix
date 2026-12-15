@@ -16,7 +16,7 @@ in {
 
   config = mkIf cfg.enable {
     home.packages =
-      [pkgs.${namespace}.cider-pixie]
+      [pkgs.cider-2]
       ++ (with pkgs; [
         xdg-utils
         anki-bin
