@@ -66,7 +66,7 @@ in {
                           title = "Media Servers";
                           links = [
                             (mkBookmark "Audiobookshelf" "sh:audiobookshelf" "https://shelf.jervw.dev")
-                            (mkBookmark "BookOrbit" "sh:bookorbit" "https://orbit.jervw.dev")
+                            (mkBookmark "BookOrbit" "sh:bookorbit.png" "https://orbit.jervw.dev")
                             (mkBookmark "Immich" "sh:immich" "https://media.jervw.dev")
                             (mkBookmark "Karakeep" "sh:karakeep" "https://save.jervw.dev")
                             (mkBookmark "Navidrome" "sh:navidrome" "https://music.jervw.dev")
