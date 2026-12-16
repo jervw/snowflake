@@ -21,6 +21,13 @@ in {
         highlight_resolved_externals = true;
         rm.always_trash = true;
 
+        edit_mode = "helix";
+        cursor_shape = {
+          helix_insert = "line";
+          helix_normal = "underscore";
+          helix_select = "line";
+        };
+
         completions.algorithm = "fuzzy";
       };
     };
