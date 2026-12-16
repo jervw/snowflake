@@ -19,7 +19,15 @@ in {
         "nerd-font-symbols"
         "no-runtime-versions"
       ];
-      settings.character.disabled = true;
+      settings = {
+        character.disabled = true;
+        # Atuin's nushell hook keeps one background job alive while the prompt draws.
+        jobs = {
+          symbol_threshold = 2;
+          number_threshold = 2;
+          format = "([$symbol$number]($style) )";
+        };
+      };
     };
 
     programs.nushell.extraConfig = let
