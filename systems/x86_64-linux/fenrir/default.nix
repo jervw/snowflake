@@ -13,6 +13,7 @@ in {
     hardware = {
       airpods = enabled;
       cpu.intel = enabled;
+      video.intel = enabled;
     };
     networking = {
       nfs = enabled;
