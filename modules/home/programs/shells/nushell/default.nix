@@ -28,8 +28,19 @@ in {
           helix_select = "line";
         };
 
+        history.file_format = "sqlite";
         completions.algorithm = "fuzzy";
       };
+
+      extraConfig = ''
+        $env.config.hooks.pre_prompt ++= [{||
+          try {
+            open $nu.history-path
+            | query db "DELETE FROM history WHERE exit_status != 0 AND id NOT IN (SELECT id FROM history ORDER BY id DESC LIMIT 2)"
+            | ignore
+          }
+        }]
+      '';
     };
   };
 }
