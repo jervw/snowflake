@@ -46,8 +46,12 @@ in {
       };
       boot = {
         enable = true;
+        loader = "limine";
+        # Each kernel+initrd pair is ~67M and the ESP is only 300M.
+        generationLimit = 3;
         plymouth = true;
         silentBoot = true;
+        timeout = 2;
       };
       impermanence = {
         enable = true;
@@ -60,6 +64,13 @@ in {
   programs.nh.clean = {
     dates = "daily";
     extraArgs = "--keep-since 1d --keep 2";
+  };
+
+  boot.loader = {
+    # Install at the removable \EFI\BOOT path: a Mac NVRAM reset or macOS
+    # update drops custom boot entries, and the firmware falls back to it.
+    efi.canTouchEfiVariables = false;
+    limine.style.graphicalTerminal.font.scale = "2x2";
   };
 
   nix.settings.keep-outputs = false;
