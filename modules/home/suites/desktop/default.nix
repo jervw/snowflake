@@ -16,7 +16,7 @@ in {
 
   config = mkIf cfg.enable {
     home.packages =
-      [pkgs.cider-2]
+      [pkgs.cider-2 pkgs.${namespace}.yt-triage]
       ++ (with pkgs; [
         xdg-utils
         anki-bin

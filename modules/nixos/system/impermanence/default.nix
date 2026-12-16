@@ -161,7 +161,7 @@ in {
             "ZapZap"
             "zellij"
           ]
-          ++ mkDirs ".local/state/" ["syncthing" "wireplumber" "noctalia" "mitos"]
+          ++ mkDirs ".local/state/" ["syncthing" "wireplumber" "noctalia" "mitos" "yt-triage"]
           ++ [
             {
               directory = ".gnupg";
