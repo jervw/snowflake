@@ -28,6 +28,7 @@ in {
         immich = mkDefault enabled;
         seerr = mkDefault enabled;
         karakeep = mkDefault enabled;
+        mealie = mkDefault enabled;
         mediarr = mkDefault enabled;
         navidrome = mkDefault enabled;
         nfs-server = mkDefault enabled;
