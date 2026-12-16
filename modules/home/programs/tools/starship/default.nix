@@ -19,6 +19,14 @@ in {
         "nerd-font-symbols"
         "no-runtime-versions"
       ];
+      settings.character.disabled = true;
     };
+
+    programs.nushell.extraConfig = let
+      arrow = symbol: ''{|| $"(ansi (if $env.LAST_EXIT_CODE == 0 { 'green_bold' } else { 'red_bold' }))${symbol}(ansi reset) " }'';
+    in ''
+      $env.PROMPT_INDICATOR_VI_INSERT = ${arrow "❯"}
+      $env.PROMPT_INDICATOR_VI_NORMAL = ${arrow "❮"}
+    '';
   };
 }
