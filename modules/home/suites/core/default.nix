@@ -31,7 +31,6 @@ in {
           mitos = mkDefault enabled;
         };
         shells = {
-          fish = mkDefault enabled;
           nushell = mkDefault enabled;
         };
         tools = {

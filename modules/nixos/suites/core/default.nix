@@ -47,7 +47,6 @@ in {
     ${namespace} = {
       programs = {
         shells = {
-          fish = mkDefault enabled;
           nushell = mkDefault enabled;
         };
       };

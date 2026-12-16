@@ -12,10 +12,17 @@
   inherit (config.${namespace}) user;
 in {
   options.${namespace}.programs.shells.nushell = {
-    enable = mkEnableOption "Nushell completions via inshellah";
+    enable = mkEnableOption "Nushell as the login shell, with completions via inshellah";
   };
 
   config = mkIf cfg.enable {
+    # Not programs.nushell.enable: its pathsToLink "/share/nushell" makes the
+    # per-user profile's vendor/autoload a read-only link into home-manager-path,
+    # so inshellah's extraSetup fails, and package externs would bypass inshellah.
+    environment.systemPackages = [pkgs.nushell];
+    environment.shells = [pkgs.nushell];
+    users.users.${user.name}.shell = pkgs.nushell;
+
     programs.inshellah = {
       enable = true;
       # The module default rebuilds against our nixpkgs, which misses cache.manic.systems.
