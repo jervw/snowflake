@@ -18,6 +18,8 @@ in {
     boot.loader.limine = {
       enable = true;
       maxGenerations = mkDefault cfg.generationLimit;
+      enrollConfig = mkDefault true;
+      panicOnChecksumMismatch = mkDefault true;
       secureBoot.enable = cfg.secureBoot;
       extraEntries = optionalString (cfg.windowsEsp != null) ''
         /Windows 11
