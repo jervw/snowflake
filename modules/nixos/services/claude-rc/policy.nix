@@ -68,6 +68,7 @@
           "*.githubusercontent.com"
           "codeberg.org"
           "cache.nixos.org"
+          "channels.nixos.org"
         ];
         allowManagedDomainsOnly = true;
       };
