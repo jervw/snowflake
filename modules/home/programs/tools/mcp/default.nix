@@ -3,6 +3,7 @@
   lib,
   inputs,
   namespace,
+  osConfig ? {},
   pkgs,
   ...
 }: let
@@ -12,6 +13,17 @@
 
   # Every server here gets a ${namespace}.programs.tools.mcp.<name> toggle.
   servers = {
+    caldav = {
+      command = lib.getExe pkgs.${namespace}.caldav-mcp;
+      args = [];
+      env = {
+        CALDAV_URL = "https://cal.jervw.dev";
+        CALDAV_USERNAME = "jervw";
+        CALDAV_PASSWORD.file = config.age.secrets.radicale-jervw.path;
+        CALDAV_TIMEZONE = osConfig.time.timeZone or "Europe/Helsinki";
+        CALDAV_ALLOW_TOOLS = "essential";
+      };
+    };
     context7 = {
       command = lib.getExe pkgs.context7-mcp;
       env.CONTEXT7_API_KEY.file = config.age.secrets.mcp-context7.path;
@@ -58,6 +70,11 @@ in {
     age.secrets.mcp-context7 = mkIf cfg.context7 {
       file = "${inputs.self}/secrets/mcp-context7.age";
       path = "${config.home.homeDirectory}/.local/state/agenix/mcp-context7";
+    };
+
+    age.secrets.radicale-jervw = mkIf cfg.caldav {
+      file = "${inputs.self}/secrets/radicale-jervw.age";
+      path = "${config.home.homeDirectory}/.local/state/agenix/radicale-jervw";
     };
 
     age.secrets.mcp-github = mkIf cfg.github {
