@@ -92,6 +92,18 @@
       type = "stdio";
       command = getExe pkgs.mcp-nixos;
     };
+    caldav = {
+      type = "stdio";
+      command =
+        getExe (withSecret "claude-rc-mcp-caldav" "CALDAV_PASSWORD" "claude-rc-caldav"
+          (getExe pkgs.${namespace}.caldav-mcp));
+      env = {
+        CALDAV_URL = "http://127.0.0.1:${toString config.${namespace}.services.radicale.port}";
+        CALDAV_USERNAME = "jervw";
+        CALDAV_TIMEZONE = config.time.timeZone;
+        CALDAV_ALLOW_TOOLS = "essential";
+      };
+    };
   };
 in {
   config = mkIf cfg.enable {
@@ -103,6 +115,11 @@ in {
       };
       claude-rc-context7 = {
         file = "${inputs.self}/secrets/mcp-context7.age";
+        owner = "claude";
+        mode = "0400";
+      };
+      claude-rc-caldav = {
+        file = "${inputs.self}/secrets/radicale-jervw.age";
         owner = "claude";
         mode = "0400";
       };
