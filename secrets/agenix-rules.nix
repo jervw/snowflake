@@ -33,4 +33,6 @@ in {
   "zennotes-auth-token.age".publicKeys = users ++ [thor];
   "zennotes-mcp-claude.age".publicKeys = users;
   "cloudflared-zennotes.age".publicKeys = users ++ [thor];
+  "claude-rc-github-token.age".publicKeys = users ++ [thor];
+  "claude-rc-ssh-key.age".publicKeys = users ++ [thor];
 }
