@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   namespace,
   ...
@@ -9,6 +10,11 @@
   cfg = config.${namespace}.programs.desktop.noctalia;
 in {
   config = mkIf cfg.enable {
+    age.secrets.radicale-jervw = {
+      file = "${inputs.self}/secrets/radicale-jervw.age";
+      path = "${config.home.homeDirectory}/.local/state/agenix/radicale-jervw";
+    };
+
     programs.noctalia.settings = {
       audio = {
         enable_overdrive = true;
@@ -16,6 +22,20 @@ in {
       };
 
       backdrop.enabled = true;
+
+      calendar = {
+        enabled = true;
+        account.radicale = {
+          type = "caldav";
+          name = "Calendar";
+          provider = "custom";
+          server_url = "https://cal.jervw.dev/";
+          username = "jervw";
+          calendars = [];
+          credential_source = "file";
+          password_file = config.age.secrets.radicale-jervw.path;
+        };
+      };
 
       control_center = {
         show_shortcut_labels = false;
