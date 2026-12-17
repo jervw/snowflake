@@ -46,6 +46,7 @@ in {
         "/mnt/extra" = "Extra";
         "/mnt/storage" = "Storage";
       };
+      claude-rc = enabled;
       zennotes.mcp = {
         credentials.claude = {
           tokenSha256 = "5d8be6711da249e12322cdcb9c9e73bec97ab3e64a35b4cd91a006962d746a2a";
