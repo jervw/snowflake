@@ -153,5 +153,6 @@ in
       license = lib.licenses.unfree;
       mainProgram = "cider-pixie";
       platforms = ["x86_64-linux"];
+      hydraPlatforms = [];
     };
   }
