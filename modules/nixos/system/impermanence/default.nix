@@ -117,7 +117,6 @@ in {
           ++ mkDirs ".cache/" ["inshellah" "nix" "noctalia" "rpcs3"]
           ++ mkDirs ".config/" [
             "celler"
-            "cider"
             "claude"
             "faugus-launcher"
             "fluxercanary"
