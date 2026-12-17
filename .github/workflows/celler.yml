@@ -19,6 +19,9 @@ concurrency:
   group: celler-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  EXTRA_TARGETS: agenix#default serein#serein
+
 jobs:
   build:
     name: Build and cache packages
@@ -35,28 +38,18 @@ jobs:
       - name: Load Nix cache configuration
         run: |
           cache_config="$(
-            nix eval \
-              --json \
-              --impure \
-              --expr '
-                let
-                  settings =
-                    (builtins.getFlake (toString ./.)).nixosConfigurations.loki.config.nix.settings;
-                in
-                {
-                  inherit (settings) substituters;
-                  trustedPublicKeys = settings."trusted-public-keys";
-                }
-              '
+            nix eval --json .#nixosConfigurations.loki.config.nix.settings --apply '
+              settings: {
+                inherit (settings) substituters;
+                trustedPublicKeys = settings."trusted-public-keys";
+              }
+            '
           )"
-
-          substituters="$(jq -r '.substituters | join(" ")' <<< "$cache_config")"
-          public_keys="$(jq -r '.trustedPublicKeys | join(" ")' <<< "$cache_config")"
 
           {
             echo 'NIX_CONFIG<<EOF'
-            echo "substituters = $substituters"
-            echo "trusted-public-keys = $public_keys"
+            jq -r '"substituters = \(.substituters | join(" "))"' <<< "$cache_config"
+            jq -r '"trusted-public-keys = \(.trustedPublicKeys | join(" "))"' <<< "$cache_config"
             echo EOF
           } >> "$GITHUB_ENV"
 
@@ -77,19 +70,7 @@ jobs:
 
       - name: Install Celler client
         run: |
-          celler_path="$(
-            nix build \
-              --no-link \
-              --print-out-paths \
-              --impure \
-              --expr '
-                let
-                  flake = builtins.getFlake (toString ./.);
-                  system = "x86_64-linux";
-                in
-                flake.inputs.celler.packages.${system}.celler
-              '
-          )"
+          celler_path="$(nix build --inputs-from . --no-link --print-out-paths celler#celler)"
           echo "$celler_path/bin" >> "$GITHUB_PATH"
           echo "CELLER_PATH=$celler_path" >> "$GITHUB_ENV"
 
@@ -103,40 +84,33 @@ jobs:
 
       - name: Build and push cache targets
         run: |
-          build_and_push() {
-            local name="$1"
-            shift
+          packages="$(
+            nix eval --json .#packages.x86_64-linux --apply '
+              packages:
+              builtins.filter
+                (name:
+                  builtins.match "homeConfigurations-.*" name == null
+                  && ((builtins.getAttr name packages).meta.hydraPlatforms or null) != [])
+                (builtins.attrNames packages)
+            '
+          )"
+          mapfile -t targets < <(jq -r '.[] | ".#\(.)"' <<< "$packages")
+          read -ra extra_targets <<< "$EXTRA_TARGETS"
+          targets+=("${extra_targets[@]}")
 
-            echo "::group::Build and push $name"
-            paths="$(nix build --no-link --print-out-paths "$@")"
-
-            while IFS= read -r path; do
-              celler push nix "$path"
-            done <<< "$paths"
+          failed=()
+          for target in "${targets[@]}"; do
+            echo "::group::Build and push $target"
+            if paths="$(nix build --inputs-from . --no-link --print-out-paths -L "$target")"; then
+              celler push nix --stdin <<< "$paths"
+            else
+              failed+=("$target")
+              echo "::error::Failed to build $target"
+            fi
             echo "::endgroup::"
-          }
+          done
 
-          build_and_push librepods-omarchy .#librepods-omarchy
-          build_and_push nixpkgs-webhook .#nixpkgs-webhook
-          build_and_push wl-ocr .#wl-ocr
-          build_and_push mitos .#mitos
-
-          build_and_push agenix \
-            --impure \
-            --expr '
-              let
-                flake = builtins.getFlake (toString ./.);
-                system = "x86_64-linux";
-              in
-              flake.inputs.agenix.packages.${system}.default
-            '
-
-          build_and_push serein \
-            --impure \
-            --expr '
-              let
-                flake = builtins.getFlake (toString ./.);
-                system = "x86_64-linux";
-              in
-              flake.inputs.serein.packages.${system}.serein
-            '
+          if ((${#failed[@]})); then
+            echo "::error::Failed targets: ${failed[*]}"
+            exit 1
+          fi
