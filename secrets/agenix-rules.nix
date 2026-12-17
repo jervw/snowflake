@@ -16,9 +16,6 @@ in {
   "tinyauth-env.age".publicKeys = users ++ systems;
   "pocket-id.age".publicKeys = users ++ systems;
   "gluetun.age".publicKeys = users ++ systems;
-  "gluetun-slskd.age".publicKeys = users ++ [thor];
-  "gluetun-slskd-auth.age".publicKeys = users ++ [thor];
-  "slskd.age".publicKeys = users ++ [thor];
   "mcp-context7.age".publicKeys = users ++ systems;
   "mcp-github.age".publicKeys = users ++ systems;
   "restic-htpasswd.age".publicKeys = users ++ [thor];

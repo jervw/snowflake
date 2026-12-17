@@ -21,7 +21,6 @@ in {
         xdg-utils
         anki-bin
         file-roller
-        feishin
         fluxer-canary-bin
         ffmpeg
         tomato-c

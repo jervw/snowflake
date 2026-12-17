@@ -30,13 +30,11 @@ in {
         karakeep = mkDefault enabled;
         mealie = mkDefault enabled;
         mediarr = mkDefault enabled;
-        navidrome = mkDefault enabled;
         nfs-server = mkDefault enabled;
         nixpkgs-webhook = mkDefault enabled;
         paperless = mkDefault enabled;
         pocket-id = mkDefault enabled;
         plex = mkDefault enabled;
-        slskd = mkDefault enabled;
         sparkyfitness = mkDefault enabled;
         qbittorrent = mkDefault enabled;
         radicale = mkDefault enabled;

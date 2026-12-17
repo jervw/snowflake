@@ -123,7 +123,6 @@ in {
             "fluxercanary"
             "dconf"
             "fcitx5"
-            "feishin"
             "gh"
             "github-copilot"
             "heroic"

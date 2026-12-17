@@ -69,7 +69,6 @@ in {
                             (mkBookmark "BookOrbit" "sh:bookorbit.png" "https://orbit.jervw.dev")
                             (mkBookmark "Immich" "sh:immich" "https://media.jervw.dev")
                             (mkBookmark "Karakeep" "sh:karakeep" "https://save.jervw.dev")
-                            (mkBookmark "Navidrome" "sh:navidrome" "https://music.jervw.dev")
                             (mkBookmark "Plex" "sh:plex" "https://plex.jervw.dev")
                           ];
                         }
@@ -78,7 +77,6 @@ in {
                           title = "Media Automation";
                           links = [
                             (mkBookmark "Bazarr" "sh:bazarr" "https://bazarr.jervw.dev")
-                            (mkBookmark "Lidarr" "sh:lidarr" "https://lidarr.jervw.dev")
                             (mkBookmark "Prowlarr" "sh:prowlarr" "https://prowlarr.jervw.dev")
                             (mkBookmark "Radarr" "sh:radarr" "https://radarr.jervw.dev")
                             (mkBookmark "Seerr" "sh:jellyseerr" "https://seerr.jervw.dev")
