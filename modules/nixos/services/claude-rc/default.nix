@@ -38,6 +38,20 @@
     PrivateTmp = true;
     NoNewPrivileges = true;
     InaccessiblePaths = ["/mnt"];
+    # The sandbox's bwrap needs user namespaces, mount syscalls and a fresh /proc mount, so
+    # RestrictNamespaces, PrivateUsers, SystemCallFilter=@system-service, ProtectHostname,
+    # ProtectKernelLogs and ProtectKernelTunables break it; MemoryDenyWriteExecute breaks Node's JIT.
+    CapabilityBoundingSet = "";
+    LockPersonality = true;
+    PrivateDevices = true;
+    ProtectClock = true;
+    ProtectControlGroups = true;
+    ProtectKernelModules = true;
+    ProtectProc = "invisible";
+    RestrictAddressFamilies = ["AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK"];
+    RestrictRealtime = true;
+    RestrictSUIDSGID = true;
+    SystemCallArchitectures = "native";
   };
 
   toProp = v:
