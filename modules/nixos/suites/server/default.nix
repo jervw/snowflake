@@ -39,6 +39,7 @@ in {
         slskd = mkDefault enabled;
         sparkyfitness = mkDefault enabled;
         qbittorrent = mkDefault enabled;
+        radicale = mkDefault enabled;
         tautulli = mkDefault enabled;
         tinyauth = mkDefault enabled;
         wallos = mkDefault enabled;
