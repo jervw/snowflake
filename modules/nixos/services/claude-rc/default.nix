@@ -24,7 +24,7 @@
     '';
   };
 in {
-  imports = [./push.nix];
+  imports = [./policy.nix ./push.nix];
 
   options.${namespace}.services.claude-rc = {
     enable = mkEnableOption "Claude Code Remote Control";
