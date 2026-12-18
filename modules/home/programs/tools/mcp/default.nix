@@ -24,6 +24,7 @@
         CALDAV_ALLOW_TOOLS = "essential";
       };
     };
+    cider.url = "http://127.0.0.1:10767/api/v2/mcp";
     context7 = {
       command = lib.getExe pkgs.context7-mcp;
       env.CONTEXT7_API_KEY.file = config.age.secrets.mcp-context7.path;
@@ -47,6 +48,11 @@
       env.ELECTRON_RUN_AS_NODE = "1";
     };
   };
+
+  defaults = {
+    cider = config.${namespace}.suites.desktop.enable;
+    zennotes = false;
+  };
 in {
   options.${namespace}.programs.tools.mcp =
     {
@@ -57,7 +63,7 @@ in {
           internal = true;
         };
     }
-    // genAttrs (attrNames servers) (name: mkEnableOption "${name} MCP server" // {default = name != "zennotes";});
+    // genAttrs (attrNames servers) (name: mkEnableOption "${name} MCP server" // {default = defaults.${name} or true;});
 
   config = mkIf cfg.enable {
     programs.mcp = {
