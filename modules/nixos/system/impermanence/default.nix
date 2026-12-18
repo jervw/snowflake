@@ -136,7 +136,6 @@ in {
             "qt6ct"
             "rclone"
             "rpcs3"
-            "sh.cider.genten"
             "ZapZap"
             "ZenNotes"
             "zennotes"
